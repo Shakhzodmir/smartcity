@@ -52,6 +52,7 @@
       'wx.kind.cloudy': '흐림',
 
       'pr.title': '발표자 패널',
+      'pr.figma': 'Figma 디자인 ↗',
       'pr.note': '키오스크 화면 밖의 도구입니다 (?kiosk=1 로 숨김)',
       'pr.wx': '날씨',
       'pr.wx.clear': '맑음',
@@ -118,6 +119,7 @@
       'wx.kind.cloudy': 'Cloudy',
 
       'pr.title': 'Presenter panel',
+      'pr.figma': 'Figma design ↗',
       'pr.note': 'Tools outside the kiosk look (hide them with ?kiosk=1)',
       'pr.wx': 'Weather',
       'pr.wx.clear': 'Clear',

@@ -263,7 +263,7 @@ const declareCovered = async (t, foreign = {}) => {
     ...TABS.map((id) => `tab.${id}`), ...OVERLAYS.map((id) => `rail.${id}`), 'rail.refresh', 'header.daynight', 'header.lang', 'shell.content',
     ...OVERLAYS.map((id) => `overlay.${id}.close`),
     ...WX.map((id) => `presenter.wx.${id}`), ...['auto', 'day', 'night'].map((id) => `presenter.day.${id}`), 'presenter.lang.ko', 'presenter.lang.en',
-    'presenter.fullscreen', 'presenter.reset');
+    'presenter.fullscreen', 'presenter.reset', 'presenter.figma');
   if (foreign !== false) await declareForeignCovered(t, foreign); // false: the scenario did it itself, on a page where that is safe
 };
 
@@ -683,6 +683,12 @@ const shell = {
         t.expectEqual(await page.attr('qa=presenter.lang.ko', 'aria-pressed'), 'true', 'ko pressed');
       });
 
+      await t.step('presenter: the Figma link opens the design file in a new tab', async () => {
+        t.expectEqual(await page.attr('[data-qa="presenter.figma"]', 'href'), 'https://www.figma.com/design/peiZQa6PwfqnA52K5l0ojY/SMART-CITY', 'href');
+        t.expectEqual(await page.attr('[data-qa="presenter.figma"]', 'target'), '_blank', 'target');
+        t.exercise('presenter.figma'); // not clicked: tests never leave the page or touch the network
+        h.touched.add('presenter.figma');
+      });
       await t.step('presenter: fullscreen toggles (or says that it is not possible) and never throws', async () => {
         await h.press('presenter.fullscreen');
         const outcome = await h.until('fullscreen or the "unavailable" toast', () => {

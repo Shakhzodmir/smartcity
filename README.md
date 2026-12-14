@@ -5,6 +5,7 @@ It is a design prototype, not a production system.
 
 - Demo: https://shakhzodmir.github.io/smartcity/
 - UI Kit: https://shakhzodmir.github.io/smartcity/ui-kit.html
+- Figma design: https://www.figma.com/design/peiZQa6PwfqnA52K5l0ojY/SMART-CITY
 
 ## What is inside
 

@@ -24,7 +24,7 @@ export const SHELL_CONTROL_IDS = [
   ...OVERLAYS.map((id) => `overlay.${id}.close`),
   ...WX.map((id) => `presenter.wx.${id}`),
   ...['auto', 'day', 'night'].map((id) => `presenter.day.${id}`),
-  'presenter.lang.ko', 'presenter.lang.en', 'presenter.fullscreen', 'presenter.reset',
+  'presenter.lang.ko', 'presenter.lang.en', 'presenter.fullscreen', 'presenter.reset', 'presenter.figma',
   // the voice button sits on the stage on every tab and the voice section in the presenter panel is always there, so every scenario sees
   // them (request of the voice area, docs/REQUESTS.md 2026-12-14); tests/e2e/voice.mjs uses them
   'voice.entry', 'voice.presenter.open', 'voice.presenter.close', 'voice.presenter.say.1', 'voice.presenter.say.2', 'voice.presenter.say.3', 'voice.presenter.mute',

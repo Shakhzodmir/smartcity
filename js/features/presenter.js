@@ -113,7 +113,8 @@
     },
     h('header', { class: 'pr__head' },
       h('h2', { class: 'pr__title', attrs: { 'data-i18n': 'pr.title' }, text: t('pr.title') }),
-      h('p', { class: 'pr__note', attrs: { 'data-i18n': 'pr.note' }, text: t('pr.note') })),
+      h('p', { class: 'pr__note', attrs: { 'data-i18n': 'pr.note' }, text: t('pr.note') }),
+      h('a', { class: 'pr-btn pr-link', qa: 'presenter.figma', attrs: { href: 'https://www.figma.com/design/peiZQa6PwfqnA52K5l0ojY/SMART-CITY', target: '_blank', rel: 'noopener noreferrer', 'data-i18n': 'pr.figma' }, text: t('pr.figma') })),
     body);
 
     document.body.appendChild(panel);

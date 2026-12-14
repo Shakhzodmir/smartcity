@@ -76,6 +76,12 @@ body.pr-on .app-viewport {
   background: #1c4a7c;
   color: #fff;
 }
+.pr-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  text-decoration: none;
+}
 .pr-btn--danger {
   border-color: #ff8a8a66;
 }
