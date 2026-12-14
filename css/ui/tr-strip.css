@@ -1,0 +1,181 @@
+/*
+ * tr.progressStrip: the progress strip of a bus card (Figma "Component 10" for route 42, "Component 11" for 85, "Component 5" for 101: 1399 x 187).
+ * One number drives everything: data-step 0..4 = the stop the bus is travelling to / standing at. The five values per step are custom properties
+ * (--e elapsed width, --m marker left, --s seat badge centre, all in px of the 1399 px frame); every moving part has a transition of --tr-move
+ * (the Figma SMART_ANIMATE: 1.5 s ease-out for route 42, 1.4 s for 85, 1.7 s for 101; 0.8 s for the last step back to the first stop).
+ * Route 101 sits 0.5 px to the right and its elapsed lines are 1 px shorter (--dx, --de).
+ */
+.tr-strip {
+  --e: 121px;
+  --m: 103px;
+  --s: 141px;
+  --dx: 0px;
+  --de: 0px;
+  --tr-move: 1500ms;
+  position: relative;
+  flex: none;
+  width: 1399px;
+  height: 187px;
+  font-weight: 700;
+}
+.tr-strip[data-bus="85"] { height: 186px; }
+.tr-strip[data-bus="101"] { --dx: 0.5px; --de: -1px; }
+.tr-strip[data-step="1"] { --e: 363px; --m: 344px; --s: 382px; }
+.tr-strip[data-step="2"] { --e: 609px; --m: 585px; --s: 623px; }
+.tr-strip[data-step="3"] { --e: 845px; --m: 826px; --s: 864px; }
+.tr-strip[data-step="4"] { --e: 1087px; --m: 1067px; --s: 1105px; }
+
+/* the clipped upper part (inset 0 0 29.41% 0 of the frame = 132 px): track, dots, marker, seat badge */
+.tr-strip__clip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 132px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.tr-strip__track {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 59.68px;
+  height: 6.6px;
+  border-radius: 2px;
+  background: var(--c-track);
+}
+.tr-strip__elapsed {
+  position: absolute;
+  left: 0;
+  top: 0.33px;
+  width: calc(var(--e) + var(--de));
+  height: 6px;
+  border-radius: 3px;
+  background: var(--tr-elapsed);
+  transition: width var(--tr-move) var(--ease-out);
+}
+
+.tr-strip__dot {
+  position: absolute;
+  top: 29px;
+  width: 32px;
+  height: 32px;
+  box-sizing: border-box;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  transition: background-color var(--tr-move) var(--ease-out);
+}
+.tr-strip__dot.is-on { background: var(--tr-dot); }
+.tr-strip__dot[data-i="0"] { left: 125px; }
+.tr-strip__dot[data-i="1"] { left: 366px; }
+.tr-strip__dot[data-i="2"] { left: 607px; }
+.tr-strip__dot[data-i="3"] { left: 848px; }
+.tr-strip__dot[data-i="4"] { left: 1089px; }
+
+.tr-strip__bus {
+  position: absolute;
+  top: 58px;
+  left: calc(var(--m) + var(--dx));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 41px;
+  padding: 0 19px;
+  border: 1px solid #fff;
+  border-radius: 12px;
+  background: var(--tr-marker), #d9d9d9;
+  transition: left var(--tr-move) var(--ease-out);
+}
+.tr-strip__busimg {
+  flex: none;
+  width: 31px;
+  height: 33px;
+  object-fit: cover;
+  object-position: bottom;
+}
+
+/* the seat badge under the marker (white pill: a coloured square and "n/45") */
+.tr-strip__seat {
+  position: absolute;
+  bottom: 5px;
+  left: calc(var(--s) + var(--dx));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 10px;
+  border-radius: 10.035px;
+  background: #fff;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 2.007px 3.011px #0000001a);
+  transition: left var(--tr-move) var(--ease-out);
+}
+.tr-strip__sq {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  box-sizing: border-box;
+  border: 1px solid #000;
+  border-radius: 5.018px;
+  background: var(--c-ok);
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+.tr-strip[data-seat="yellow"] .tr-strip__sq { background: #ffd600; }
+.tr-strip[data-seat="red"] .tr-strip__sq { background: var(--c-route-red); }
+.tr-strip__seatText {
+  font-size: var(--fs-20);
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--c-ink);
+  text-shadow: var(--sh-text);
+  white-space: nowrap;
+}
+
+/* the stop labels: 35 px white; the label of the current stop is 40 px in the route colour. Positioned by their centre (the Figma text boxes hug the text,
+   so the centre of the Figma box is the centre of the text, whatever the language): --xi idle, --xa active, --yi idle (px of the frame, the active label is at 160) */
+.tr-strip__label {
+  position: absolute;
+  left: var(--xi);
+  top: var(--yi, 157px);
+  transform: translate(-50%, -50%);
+  font-size: 35px;
+  font-weight: 700;
+  line-height: 48px;
+  color: #fff;
+  text-shadow: var(--sh-text);
+  white-space: nowrap;
+  transition:
+    left var(--tr-move) var(--ease-out),
+    top var(--tr-move) var(--ease-out),
+    font-size var(--tr-move) var(--ease-out),
+    color var(--tr-move) var(--ease-out);
+}
+.tr-strip__label.is-on {
+  left: var(--xa);
+  top: 160px;
+  font-size: 40px;
+  color: var(--tr-tone);
+  text-shadow: none;
+}
+/* English stop names are written in capitals (the EASIER page does that) */
+#stage[data-lang="en"] .tr-strip__label { text-transform: uppercase; }
+
+/* route 42: centres from the label boxes of the Figma set (idle / active boxes, percent of the 1399 px frame) */
+.tr-strip[data-bus="42"] .tr-strip__label[data-i="0"] { --xi: 10.11%; --xa: 10.365%; --yi: 160px; }
+.tr-strip[data-bus="42"] .tr-strip__label[data-i="1"] { --xi: 27.415%; --xa: 27.34%; --yi: 157px; }
+.tr-strip[data-bus="42"] .tr-strip__label[data-i="2"] { --xi: 45.21%; --xa: 45.035%; --yi: 157px; }
+.tr-strip[data-bus="42"] .tr-strip__label[data-i="3"] { --xi: 62.655%; --xa: 61.795%; --yi: 157px; }
+.tr-strip[data-bus="42"] .tr-strip__label[data-i="4"] { --xi: 79.415%; --xa: 79.915%; --yi: 157px; }
+/* route 85: the first label (active) and the four idle labels are from Figma; the other state of each label is shifted by the deltas of route 42 (ASSUMPTION) */
+.tr-strip[data-bus="85"] .tr-strip__label[data-i="0"] { --xi: 9.43%; --xa: 9.685%; --yi: 160px; }
+.tr-strip[data-bus="85"] .tr-strip__label[data-i="1"] { --xi: 27.77%; --xa: 27.695%; --yi: 157px; }
+.tr-strip[data-bus="85"] .tr-strip__label[data-i="2"] { --xi: 43.42%; --xa: 43.245%; --yi: 160px; }
+.tr-strip[data-bus="85"] .tr-strip__label[data-i="3"] { --xi: 62.225%; --xa: 61.365%; --yi: 157px; }
+.tr-strip[data-bus="85"] .tr-strip__label[data-i="4"] { --xi: 79.805%; --xa: 80.305%; --yi: 157px; }
+/* route 101: same rule, all idle labels are at y 160 */
+.tr-strip[data-bus="101"] .tr-strip__label[data-i="0"] { --xi: 9.825%; --xa: 10.08%; --yi: 160px; }
+.tr-strip[data-bus="101"] .tr-strip__label[data-i="1"] { --xi: 26.915%; --xa: 26.84%; --yi: 160px; }
+.tr-strip[data-bus="101"] .tr-strip__label[data-i="2"] { --xi: 44.425%; --xa: 44.25%; --yi: 160px; }
+.tr-strip[data-bus="101"] .tr-strip__label[data-i="3"] { --xi: 61.865%; --xa: 61.005%; --yi: 160px; }
+.tr-strip[data-bus="101"] .tr-strip__label[data-i="4"] { --xi: 79.055%; --xa: 79.555%; --yi: 160px; }

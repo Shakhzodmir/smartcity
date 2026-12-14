@@ -1,0 +1,10 @@
+/* The weather effects canvas (core/fx.js): half the stage resolution, stretched over the whole stage, between the sky and the content. */
+.sh-fx {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: var(--z-fx);
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

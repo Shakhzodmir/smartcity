@@ -1,0 +1,84 @@
+/*
+ * wx.metricTile: the four small tiles under the current conditions (Figma "Frame 9" > "Frame 5..8": 298.39 x 129.17, radius 16.158, border 2.154 #ffffff2e,
+ * shadow 0 8.618 34.471 #00000026 (the Figma background blur 5.386 is not used, see the note in wx-tiles.css); icon, gap 20, text). The border is an inset ring so that the content keeps the Figma coordinates.
+ * The text blocks have the Figma widths as MINIMUM widths (67 / 98 / 173 / 133): with them the Korean tiles land exactly where Figma has them,
+ * a longer text (English) widens the group and everything moves apart evenly.
+ */
+.wx-metric {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex: none;
+  width: 298.39px;
+  height: 129.17px;
+  padding: 21.58px 20.42px;
+  border-radius: 16.158px;
+  background-color: var(--c-glass);
+  box-shadow: inset 0 0 0 2.154px var(--c-line-faint), 0 8.618px 34.471px 0 #00000026;
+  color: var(--c-white);
+  text-shadow: var(--sh-text);
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.wx-metric__icon {
+  position: relative;
+  flex: none;
+}
+.wx-metric__img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.wx-metric--humidity .wx-metric__icon { width: 54.295px; height: 81.935px; }
+.wx-metric--wind .wx-metric__icon { width: 85.846px; height: 67.445px; }
+.wx-metric--uv .wx-metric__icon { width: 66.833px; height: 66.833px; }
+.wx-metric--uv .wx-metric__img { left: -7.48%; top: -7.48%; width: 114.96%; height: 114.96%; } /* the glow of the sun reaches outside the box */
+.wx-metric--air .wx-metric__icon { width: 74.833px; height: 74.833px; }
+
+.wx-metric__text {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  font-size: var(--fs-36);
+  line-height: 42.5px;
+  text-align: center;
+  white-space: nowrap;
+}
+.wx-metric--humidity .wx-metric__text { min-width: 67px; }
+.wx-metric--wind .wx-metric__text { min-width: 98px; }
+.wx-metric--uv .wx-metric__text { min-width: 173px; }
+.wx-metric--air .wx-metric__text { min-width: 133px; }
+.wx-metric__label { font-weight: 400; }
+.wx-metric__value { font-weight: 700; font-size: var(--fs-35); }
+.wx-metric--uv .wx-metric__value,
+.wx-metric--air .wx-metric__value { font-size: var(--fs-36); }
+
+/* states (PROPOSAL): hover and press like the pill; selected = its detail is shown in the current-conditions block */
+.wx-metric:hover,
+.wx-metric.is-hover {
+  background-color: #badfff80;
+}
+.wx-metric:active,
+.wx-metric.is-pressed {
+  transform: scale(0.97);
+}
+.wx-metric[aria-pressed="true"] {
+  background-color: #badfff80;
+  box-shadow: inset 0 0 0 4px var(--c-line), 0 8.618px 34.471px 0 #00000026;
+}
+.wx-metric.is-focus {
+  outline: 4px solid var(--c-focus);
+  outline-offset: 4px;
+}
+:lang(en) .wx-metric__label,
+:lang(en) .wx-metric__value { text-transform: uppercase; }
+

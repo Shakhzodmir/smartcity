@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>경로 시험 페이지</title></head>
+<body>
+<button data-qa="ping" style="min-height:44px;min-width:44px">핑</button>
+<div data-qa="where"></div>
+<script>
+  const p = new URLSearchParams(location.search);
+  document.querySelector('[data-qa=where]').textContent = JSON.stringify({ q: p.get('q'), n: p.get('n'), hash: location.hash, path: decodeURIComponent(location.pathname) });
+  document.querySelector('[data-qa=ping]').addEventListener('click', () => { document.title = 'pong'; });
+</script>
+</body></html>

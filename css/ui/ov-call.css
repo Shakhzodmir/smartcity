@@ -1,0 +1,137 @@
+/*
+ * ov.callRow: a line of the emergency info window. Figma 1:33678: a 950 px wide list, 64 px text (line height normal = 76.3 px in Agency FB),
+ * each line indented 96 px from the window content edge (the list element carries that indent, css/overlays/emergency.css), bullets 18 x 18
+ * white rounded squares 57 px left of the text, the number in Bold.
+ * Measured on the Korean render: bullet x 117..134 of the window, first line top 273, pitch 76.3.
+ */
+.ov-callrow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ov-call {
+  --ov-call-lh: calc(76.3px * var(--text-scale, 1));
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  min-height: var(--ov-call-lh);
+  font-size: calc(64px * var(--text-scale, 1));
+  line-height: var(--ov-call-lh);
+  text-align: left;
+  color: var(--c-white);
+}
+/* the emoji sits in a 64 px box (the Figma emoji ink is 62 px wide and starts at the row's left edge); the text column starts 80 px from the row's left edge
+   whichever emoji font the system has (an emoji is wider than its picture: it overflows the centred box equally on both sides) */
+.ov-call__emoji {
+  display: inline-flex;
+  justify-content: center;
+  vertical-align: top;
+  width: 64px;
+  height: var(--ov-call-lh);
+  margin-right: 16px;
+  position: relative;
+  top: -2px;
+}
+.ov-call__num {
+  font-weight: 700;
+}
+.ov-call__label {
+  font-size: calc(1em * var(--ov-ko, 1));
+  line-height: 1; /* a smaller font with the row's line height would make the line box a pixel taller */
+}
+.ov-call::before {
+  content: "";
+  position: absolute;
+  left: -57px;
+  top: calc((var(--ov-call-lh) - 18px) / 2);
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background-color: var(--c-white);
+}
+/* hover and focus: a soft light behind the whole line, bullet included (the line is a button, the design only shows text) */
+.ov-call::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -84px;
+  right: -26px;
+  top: 3px;
+  bottom: 3px;
+  border-radius: 26px;
+  background-color: #ffffff26;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.ov-call:hover::after,
+.ov-call.is-hover::after,
+.ov-callrow[data-state="ringing"] .ov-call::after {
+  opacity: 1;
+}
+.ov-call:active::after {
+  background-color: #ffffff40;
+}
+/* the keyboard focus is the same rounded light as the hover, with a ring (the line is wider than the button: the bullet is outside of it) */
+.ov-call:focus-visible {
+  outline: none;
+}
+.ov-call:focus-visible::after {
+  opacity: 1;
+  box-shadow: 0 0 0 4px var(--c-focus);
+}
+
+/* the detail under an opened line: status, instruction, End call */
+.ov-callrow__detail {
+  width: 100%;
+  margin: 2px 0 20px;
+  padding: 18px 28px 22px;
+  border: 1px solid #ffffff80;
+  border-radius: 24px;
+  background-color: #badfff33;
+  animation: ov-rise 190ms var(--ease-out);
+}
+.ov-callrow__status {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: calc(40px * var(--text-scale, 1));
+  font-weight: 700;
+  line-height: 1.2;
+}
+.ov-callrow__dot {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--c-ok);
+}
+.ov-callrow[data-state="ringing"] .ov-callrow__dot,
+.ov-callrow[data-state="ringing"] .ov-call::before {
+  animation: ov-pulse 900ms ease-in-out infinite;
+}
+.ov-callrow[data-state="ended"] .ov-callrow__dot {
+  background-color: #ffffff99;
+}
+.ov-callrow__info {
+  margin-top: 10px;
+  font-size: calc(32px * var(--text-scale, 1));
+  line-height: 1.25;
+  color: #ffffffe6;
+}
+.ov-callrow__hangup.ui-pill {
+  width: auto;
+  min-width: 159px;
+  height: 56px;
+  margin-top: 16px;
+  padding: 3px 30px;
+}
+
+@keyframes ov-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+@keyframes ov-rise {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

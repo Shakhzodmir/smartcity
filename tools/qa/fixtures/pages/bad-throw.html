@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>QA fixture: exceptions</title></head>
+<body>
+<button data-qa="reject" style="min-height:44px;min-width:44px">Reject a promise</button>
+<script>
+  setTimeout(() => { throw new Error('deliberate uncaught exception'); }, 20);
+  document.querySelector('[data-qa=reject]').addEventListener('click', () => {
+    Promise.reject(new Error('deliberate unhandled rejection'));
+  });
+</script>
+</body></html>

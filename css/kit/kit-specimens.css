@@ -1,0 +1,258 @@
+/*
+ * UI Kit page, part 2/3: component sections and specimen frames.
+ *
+ * .kit-ctx is the stage context. A component of the demo is built to live inside .stage (css/stage.css), so the specimen gets what the
+ * stage gives its children: the font, the base size, the normal line height, white text, and a column 1443 px wide (the width of the tab
+ * content). Everything a page can pass down by inheritance is reset first, so a component looks here exactly as it does in the demo.
+ * tests/unit/kit-css.test.mjs compares these four values with css/stage.css.
+ */
+
+.kit-ctx {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1443px;
+  transform-origin: 0 0;
+  transform: scale(var(--kit-s, 1));
+  /* the stage context (css/stage.css .stage) */
+  color: var(--c-white);
+  font-family: var(--f-ui);
+  font-size: var(--fs-40);
+  line-height: normal;
+  /* nothing of the page may leak into the specimen */
+  font-style: normal;
+  font-weight: 400;
+  font-variant: normal;
+  font-stretch: normal;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-align: start;
+  text-indent: 0;
+  text-transform: none;
+  text-shadow: none;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  line-break: auto;
+  hyphens: manual;
+  direction: ltr;
+  cursor: default;
+  visibility: visible;
+  pointer-events: none;
+}
+
+/* ---- the frame: a backdrop and a scroller ---- */
+.kit-stagebox {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--r-14);
+  border: 1px solid var(--kit-line);
+  background: var(--c-sky-fallback);
+}
+.kit-stagebox__scroll {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 18px 22px;
+  min-width: 0;
+  padding: 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.kit-stagebox > .kit-bd {
+  z-index: -1;
+}
+.kit-stagebox[data-backdrop="clear"] { --kit-photo: url(../../assets/bg/sky-clear.jpg); --kit-tint: none; }
+.kit-stagebox[data-backdrop="snow"] { --kit-photo: url(../../assets/bg/sky-snow.jpg); --kit-tint: none; }
+.kit-stagebox[data-backdrop="overcast"] { --kit-photo: url(../../assets/bg/sky-overcast.jpg); --kit-tint: none; }
+.kit-stagebox[data-backdrop="dark"] .kit-bd__photo { background: #0b1b33; }
+.kit-stagebox[data-backdrop="light"] .kit-bd__photo { background: #e8eef7; }
+.kit-stagebox[data-backdrop="dark"] .kit-bd__tint,
+.kit-stagebox[data-backdrop="light"] .kit-bd__tint,
+.kit-stagebox[data-backdrop="dark"] .kit-bd__night,
+.kit-stagebox[data-backdrop="light"] .kit-bd__night {
+  display: none;
+}
+
+/* ---- one specimen ---- */
+.kit-spec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+.kit-spec__cap {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  max-width: 100%;
+  padding: 3px 4px 3px 12px;
+  border-radius: var(--r-round);
+  background: rgba(4, 18, 46, 0.78);
+  color: #ffffff;
+  font-size: 0.82em;
+  line-height: 1.3;
+}
+.kit-spec__label {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.kit-spec__label--code {
+  font-family: var(--kit-code);
+  font-size: 0.92em;
+}
+.kit-spec__kind {
+  padding: 1px 8px;
+  border-radius: var(--r-round);
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 0.85em;
+  font-weight: 700;
+}
+.kit-spec__view {
+  min-width: 0;
+}
+.kit-spec__sizer {
+  position: relative;
+  width: calc(var(--kit-w, 0) * var(--kit-s, 1) * 1px);
+  height: calc(var(--kit-h, 0) * var(--kit-s, 1) * 1px);
+}
+.kit-spec__error {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: var(--r-14);
+  background: rgba(58, 16, 32, 0.9);
+  border: 1px solid var(--kit-bad);
+  color: #ffd0d0;
+  font-size: 0.85em;
+}
+.kit-spec--error .kit-spec__sizer {
+  min-height: 60px;
+}
+
+/* ---- the component section ---- */
+.kit-comp__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin: 0 0 10px;
+}
+.kit-comp__title {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+.kit-comp__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 8px 0 0;
+}
+.kit-comp__name {
+  font-size: 0.9em;
+}
+.kit-comp__count {
+  margin: 4px 0 0;
+  color: var(--kit-faint);
+  font-size: 0.9em;
+}
+.kit-comp__notes {
+  margin: 0 0 14px;
+  max-width: 100ch;
+  color: var(--kit-muted);
+  overflow-wrap: anywhere;
+}
+.kit-comp__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin: 0 0 14px;
+}
+.kit-comp__stage {
+  display: grid;
+  gap: 8px;
+}
+.kit-comp__sub {
+  margin: 8px 0 0;
+  color: var(--kit-muted);
+  font-size: 0.95em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.kit-comp__forced {
+  margin: 4px 0 0;
+  color: var(--kit-faint);
+  font-size: 0.85em;
+}
+.kit-comp__file {
+  margin: 12px 0 0;
+}
+.kit-comp[hidden],
+.kit-group[hidden] {
+  display: none;
+}
+
+.kit-details {
+  margin: 14px 0 0;
+  border-top: 1px solid var(--kit-line);
+}
+.kit-details__sum {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--kit-hit);
+  padding: 4px 4px;
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+.kit-details__sum::-webkit-details-marker {
+  display: none;
+}
+.kit-details__sum::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.kit-details[open] > .kit-details__sum::before {
+  transform: rotate(45deg);
+}
+.kit-details__body {
+  padding: 4px 4px 12px;
+}
+
+@media (max-width: 520px) {
+  .kit-comp__title { font-size: 25px; }
+  .kit-stagebox__scroll { padding: 12px; gap: 14px 16px; }
+}
+
+/* a composition (kit-frame.js): several registry components in one stage context */
+.kit-compose {
+  display: flex;
+  width: 1443px;
+  gap: 30px;
+}
+.kit-compose--stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+.kit-compose--row {
+  flex-flow: row wrap;
+  align-items: flex-start;
+  gap: 24px;
+}

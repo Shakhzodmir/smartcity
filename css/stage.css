@@ -1,0 +1,70 @@
+/*
+ * The design stage: exactly 1920 x 3414 px, scaled to fit the window with transform: scale().
+ * #viewport is the area for the stage (the whole window, or the window minus the presenter panel); core/stage.js writes the
+ * scale into --stage-scale on #viewport. Inside the stage every size is a plain px value from Figma.
+ */
+
+.app-viewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  background: var(--c-letterbox);
+  --stage-scale: 1;
+}
+
+/* fit=width: the stage fills the width and the page scrolls vertically */
+.app-viewport[data-fit="width"] {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.app-viewport[data-fit="height"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* margin: auto centres the stage when it is smaller than the area (letterbox) and lets it scroll from its edge when it is bigger */
+.stage-wrap {
+  position: relative;
+  flex: none;
+  margin: auto;
+  width: calc(var(--stage-w) * var(--stage-scale));
+  height: calc(var(--stage-h) * var(--stage-scale));
+}
+
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  overflow: hidden;
+  isolation: isolate;
+  transform-origin: 0 0;
+  transform: scale(var(--stage-scale));
+  background-color: var(--c-sky-fallback);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url(../assets/bg/sky-clear.jpg);
+  color: var(--c-white);
+  font-family: var(--f-ui);
+  font-size: var(--fs-40);
+  line-height: normal;
+  /* the stage is operated by touch and mouse: no text selection, no long-press menus, no browser zoom gestures */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* the same sky under the layers of the shell, so that a change of mode only fades the old layer out (no flash of another sky) */
+.stage[data-wx="snow"] { background-image: url(../assets/bg/sky-snow.jpg); }
+.stage[data-wx="overcast"],
+.stage[data-wx="rain"],
+.stage[data-wx="storm"] { background-image: url(../assets/bg/sky-overcast.jpg); }
+
+.app-noscript {
+  position: fixed;
+  inset: 40% 0 auto;
+  text-align: center;
+  font: 24px/1.4 sans-serif;
+}

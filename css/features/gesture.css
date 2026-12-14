@@ -1,0 +1,51 @@
+/*
+ * Gesture control (PROPOSAL, not in Figma): the layer on the stage that carries the hand cursor, the target highlight, the "how to" card,
+ * the mode indicator and the camera preview, plus the "Gesture" section of the presenter panel.
+ * Stacking: above the windows (--z-overlay), below the toasts (--z-toast), so a message is never hidden by the hand. While the voice area
+ * is active (gesture.js sets data-over-voice) the layer is lifted above it, so that the hand can still be seen and used.
+ * The layer itself never takes pointer events; only the card and the indicator do (so the real mouse and touch work as before).
+ */
+.ge-layer {
+  --ge-z: 45;
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--ge-z);
+  overflow: hidden;
+  pointer-events: none;
+}
+.ge-layer[data-over-voice="1"] {
+  z-index: calc(var(--z-voice) + 1);
+}
+
+/* the control under the hand: a soft yellow frame (the focus colour of the design system), moved by gesture.js through custom properties */
+.ge-target {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--ge-tw, 0px);
+  height: var(--ge-th, 0px);
+  box-sizing: border-box;
+  border: 4px solid var(--c-focus);
+  border-radius: var(--r-20);
+  box-shadow: 0 0 0 4px #0a2a4e59;
+  transform: translate3d(var(--ge-tx, 0px), var(--ge-ty, 0px), 0);
+  opacity: 0;
+  pointer-events: none;
+}
+.ge-target[data-on="1"] {
+  opacity: 1;
+}
+
+/* in the presenter panel (real px, outside the stage): the status line under the three mode buttons */
+.ge-pr__status {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #93a6bd;
+}
+.ge-pr__status[data-kind="warn"] {
+  color: #ffd27a;
+}

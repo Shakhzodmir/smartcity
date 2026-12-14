@@ -1,0 +1,113 @@
+/*
+ * ov.field: the search field (Figma 1:33408). 1003 x 87, fill #d9d9d9b3, border 1 px #ffffffbf, radius 25, padding 27 / 15 from the frame edge
+ * (the border is part of it: 26 here). Placeholder: white at 75 %, 48 px in English and 44 px in the Korean frame. Magnifier 46 x 46 at the right.
+ * PROPOSAL: black typed text, the clear button, the focus halo (the field is focused when the window opens).
+ */
+.ov-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 1003px;
+  max-width: 100%;
+  height: calc(87px * var(--text-scale, 1));
+  padding: 0 26px;
+  border: 1px solid #ffffffbf;
+  border-radius: 25px;
+  background-color: #d9d9d9b3;
+  color: #000;
+  -webkit-user-select: text;
+  user-select: text;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.ov-field:focus-within,
+.ov-field.is-focus {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px #ffffff59;
+}
+
+.ov-field__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #000;
+  font-family: inherit;
+  font-size: calc(48px * var(--text-scale, 1));
+  line-height: normal;
+  -webkit-user-select: text;
+  user-select: text;
+  caret-color: #000;
+}
+/* Korean: 44 px of the frame, in the narrower Hangul of the render (measured: the ink is 0.85 of the Malgun Gothic ink at 44 px) */
+#stage[data-lang="ko"] .ov-field__input {
+  font-size: calc(44px * 0.86 * var(--text-scale, 1));
+}
+.ov-field__input::placeholder {
+  color: #ffffffbf;
+  opacity: 1;
+}
+.ov-field__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.ov-field__clear,
+.ov-field__submit {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  margin: 0;
+  border-radius: 20px;
+}
+.ov-field__clear {
+  margin-left: 4px;
+}
+/* the magnifier is 46 px; the button around it is 80 px and sticks out 17 px into the padding, so the glyph keeps its place */
+.ov-field__submit {
+  margin-right: -17px;
+}
+.ov-field__icon {
+  width: 46px;
+  height: 46px;
+  background: url(../../assets/overlays/ov-magnifier.svg) center / 100% 100% no-repeat;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.ov-field__submit:hover .ov-field__icon {
+  transform: scale(1.1);
+}
+.ov-field__submit:active .ov-field__icon {
+  transform: scale(0.94);
+}
+
+/* the clear button: a small dark disc with a white cross */
+.ov-field__clear-glyph {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #00325eb3;
+}
+.ov-field__clear-glyph::before,
+.ov-field__clear-glyph::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 18.5px;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: #fff;
+  transform: rotate(45deg);
+}
+.ov-field__clear-glyph::after {
+  transform: rotate(-45deg);
+}
+.ov-field__clear:hover .ov-field__clear-glyph {
+  background-color: #00325ee6;
+}

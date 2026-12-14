@@ -1,0 +1,111 @@
+/*
+ * nw.history / nw.historyItem: the inner card of the history panel (Figma 1:30242: 1326 wide, radius 16, fill #badfff59, border 1 px, padding 25 / 30,
+ * gap 30) with the heading (Bold 40, "오늘의 역사" + three spaces + the date) and the facts (Regular 30 / 36, the year Bold, a square bullet 11 x 11
+ * 47 px from the card edge, the text 75 px from it, 30 px between the facts).
+ * PROPOSAL: a fact is a toggle button; hover, pressed and highlighted (aria-pressed) fills and an amber bullet.
+ */
+.nw-history {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+  flex: none;
+  padding: 24px 29px;
+}
+.nw-history__heading {
+  position: relative;
+  top: 3px; /* the Figma heading sits about 3 px lower in its 42 px line than the system gothic does */
+  margin: 0;
+  font-size: var(--fs-40);
+  font-weight: 700;
+  line-height: 42px;
+  white-space: pre-wrap;
+}
+.nw-history__list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nw-hitem {
+  margin: 0;
+  padding: 0;
+}
+.nw-hrow {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: calc(100% + 24px);
+  margin: -3px -12px;
+  padding: 3px 12px 3px 57px;
+  border-radius: 12px;
+  font-size: var(--fs-30);
+  line-height: 36.4px; /* the Figma facts are 36 px (one line) and 73 px (two lines) high */
+  letter-spacing: inherit; /* a button does not inherit the tracking of the Korean text by itself */
+  word-spacing: inherit;
+  text-align: left;
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.nw-hrow::before {
+  content: "";
+  position: absolute;
+  left: 29px;
+  top: 22px; /* 19 px below the top of the fact, the middle of the first line */
+  width: 11px;
+  height: 11px;
+  border-radius: 1px;
+  background-color: var(--c-white);
+}
+/* the Figma facts are 36 or 73 px high with 30 px between them: the touch area reaches 15 px into each gap (66 px for a one-line fact) */
+.nw-hrow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -12px;
+  bottom: -12px;
+}
+/* One-line facts (.is-short, set by js/ui/nw-history.js) get the 80 px touch target too (PROPOSAL): 22 px into each gap, above the neighbour's area,
+   which has room to spare because it has two lines. Two one-line facts in a row (no Figma reference for that) get a 44 px gap instead of 30. */
+.nw-hitem.is-short .nw-hrow::after {
+  top: -19px;
+  bottom: -19px;
+  z-index: 1;
+}
+.nw-hitem.is-short + .nw-hitem.is-short {
+  margin-top: 14px;
+}
+.nw-hrow__year {
+  font-weight: 700;
+}
+/* the text of the frame sits 4 px lower in its 36 px line than here (measured against the bullet, which is exact) */
+.nw-hrow > span {
+  position: relative;
+  top: 4px;
+}
+.nw-hrow:hover,
+.nw-hrow.is-hover {
+  background-color: var(--nw-hover);
+}
+.nw-hrow:active,
+.nw-hrow.is-pressed {
+  background-color: var(--nw-pressed);
+  transform: scale(0.995);
+}
+.nw-hrow[aria-pressed="true"] {
+  background-color: var(--nw-pressed);
+}
+.nw-hrow[aria-pressed="true"]::before {
+  background-color: var(--nw-mark);
+}
+.nw-hrow.is-focus {
+  outline: 4px solid var(--c-focus);
+  outline-offset: 4px;
+}
+
+#stage[data-lang="ko"] .nw-hrow__text {
+  word-break: break-all;
+}

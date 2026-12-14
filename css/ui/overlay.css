@@ -1,0 +1,29 @@
+/* The window manager's host (core/overlay.js): backdrop plus a centred layer, inside the stage. */
+.ui-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-overlay);
+}
+.ui-overlay__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--c-overlay-dim);
+  -webkit-backdrop-filter: blur(var(--blur-overlay));
+  backdrop-filter: blur(var(--blur-overlay));
+}
+.ui-overlay__layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.ui-overlay__layer > * {
+  pointer-events: auto;
+}
+#stage[data-fx="low"] .ui-overlay__backdrop,
+#stage[data-fx="off"] .ui-overlay__backdrop {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

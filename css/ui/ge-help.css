@@ -1,0 +1,164 @@
+/*
+ * ge.help: the "how to" card of the gesture control (PROPOSAL, not in Figma). Plain stage px; the look follows ui.window (glass panel, white text).
+ * Not modal: the screen behind keeps working. Centred in the gesture layer by css; the UI Kit uses the --static variant.
+ */
+.ge-help {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1360px;
+  padding: 44px 56px 48px;
+  border: 2px solid var(--c-line);
+  border-radius: var(--r-22);
+  background-color: var(--c-window);
+  -webkit-backdrop-filter: blur(var(--blur-5));
+  backdrop-filter: blur(var(--blur-5));
+  box-shadow: var(--sh-window);
+  color: var(--c-white);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+#stage[data-fx="low"] .ge-help,
+#stage[data-fx="off"] .ge-help {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.ge-help--static {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+}
+
+.ge-help__head {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.ge-help__badge {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 128px;
+  height: 128px;
+  border: 2px solid var(--c-line);
+  border-radius: var(--r-round);
+  background-color: var(--c-glass);
+  font-size: 72px;
+  line-height: 1;
+}
+.ge-help__title {
+  font-size: var(--fs-64);
+  font-weight: 700;
+  line-height: 1.1;
+  text-shadow: var(--sh-text);
+}
+.ge-help__lead {
+  margin-top: 10px;
+  font-size: var(--fs-36);
+  line-height: 1.25;
+}
+/* the sentence of the other mode stays in the markup (so that a language change translates it) but is not shown */
+.ge-help[data-mode="pointer"] .ge-help__lead--camera,
+.ge-help[data-mode="camera"] .ge-help__lead--pointer {
+  display: none;
+}
+
+.ge-help__list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 32px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ge-help__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  padding: 26px 28px;
+  border: 2px solid var(--c-line-faint);
+  border-radius: var(--r-20);
+  background-color: var(--c-glass-soft);
+}
+.ge-help__icon {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 128px;
+  height: 128px;
+  border: 2px solid var(--c-line-mid);
+  border-radius: var(--r-round);
+  background-color: var(--c-glass);
+}
+.ge-help__emoji {
+  font-size: 64px;
+  line-height: 1;
+}
+/* the swipe item shows two pairs of arrows, smaller, one above the other */
+.ge-help__emoji--second {
+  margin-top: 4px;
+}
+.ge-help__item[data-item="swipe"] .ge-help__emoji {
+  font-size: 44px;
+}
+.ge-help__item-title {
+  font-size: var(--fs-45);
+  font-weight: 700;
+  line-height: 1.15;
+  text-shadow: var(--sh-text);
+}
+.ge-help__item-text {
+  margin-top: 8px;
+  font-size: var(--fs-32);
+  line-height: 1.3;
+}
+
+/* mouse and keyboard stand-ins: only meaningful in pointer mode */
+.ge-help__keys {
+  margin-top: 32px;
+  padding: 22px 28px;
+  border-radius: var(--r-20);
+  background-color: #0a2a4e66;
+}
+.ge-help[data-mode="camera"] .ge-help__keys {
+  display: none;
+}
+.ge-help__keys-title {
+  font-size: var(--fs-35);
+  font-weight: 700;
+}
+.ge-help__keys-line {
+  margin-top: 8px;
+  font-size: var(--fs-30);
+  line-height: 1.3;
+}
+
+.ge-help__foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 36px;
+}
+.ge-help__close {
+  min-width: 300px;
+  height: 96px;
+  padding: 0 56px;
+  border: 2px solid var(--c-line);
+  border-radius: var(--r-round);
+  background-color: var(--c-glass);
+  font-size: var(--fs-45);
+  font-weight: 700;
+  text-align: center;
+  text-shadow: var(--sh-text);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.ge-help__close:hover,
+.ge-help__close.is-hover {
+  background-color: #badfff80;
+}
+.ge-help__close:active {
+  background-color: #badfffa6;
+}

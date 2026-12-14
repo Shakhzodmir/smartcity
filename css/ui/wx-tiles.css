@@ -1,0 +1,204 @@
+/*
+ * wx.bottomTile and wx.moonGlyph. Figma panel 1:30031: three columns, two tiles each, 407 x 215. Tiles of the outer columns: radius 21.903, border 2.92 #ffffffbf,
+ * shadow 0 11.681 46.726 #00000026, padding 29.256 x 46.843. Tiles of the middle column (sun): radius 19.918, border 2.656, shadow 0 10.623 42.491.
+ * The Figma background blur of the tiles (7.301 / 6.639; 5.386 for the metric tiles) is NOT used: the panel around them is a backdrop-filter itself, and Chrome then
+ * blurs a copy of the panel fill under every tile, which makes the tiles about 16 levels lighter than the design (a flat fill needs no blur).
+ * Position inside the tile (Figma metadata): precipitation icon (46.84, 69.5) 112.53 x 76, text block 156 x 116 at (204.16, 49.5); umbrella icon (46.84, 56.5) 102 x 102,
+ * block 156 x 108 at (204.16, 53.5); sun icon at y 50, label 9 px (sunset) / 5 px (sunrise) below it; moon text 154 x 114 at x 206.16; pressure text 142 x 86 at x 218.16.
+ * Borders are inset rings so that the coordinates above stay valid.
+ */
+.wx-bt {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  width: 407px;
+  height: 215px;
+  padding: 29.256px 46.843px;
+  border-radius: 21.903px;
+  background-color: var(--c-glass);
+  box-shadow: inset 0 0 0 2.92px var(--c-line), 0 11.681px 46.726px 0 #00000026;
+  color: var(--c-white);
+  text-align: center;
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.wx-bt--sunset,
+.wx-bt--sunrise {
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 50px 45px 0;
+  border-radius: 19.918px;
+  box-shadow: inset 0 0 0 2.656px var(--c-line), 0 10.623px 42.491px 0 #00000026;
+}
+
+.wx-bt__icon {
+  position: relative;
+  flex: none;
+}
+.wx-bt__icon--precip { width: 112.528px; height: 76px; }
+.wx-bt__icon--umbrella,
+.wx-bt__icon--moon,
+.wx-bt__icon--gauge { width: 102px; height: 102px; }
+.wx-bt__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.wx-bt__cloud,
+.wx-bt__rain {
+  position: absolute;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+}
+.wx-bt__cloud { left: 0; top: 0; width: 112.528px; height: 54.533px; transform: scaleX(-1); } /* Figma flips this cloud (scale-y -1 and rotate 180) */
+.wx-bt__rain { left: 36.36px; top: 51.07px; width: 39.818px; height: 24.93px; }
+
+.wx-bt__block {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  width: 156px;
+  white-space: nowrap;
+}
+.wx-bt__block--precip { height: 116px; justify-content: space-between; }
+.wx-bt__block--umbrella { height: 108px; justify-content: space-between; }
+.wx-bt__block--moon { width: 154px; height: 114px; justify-content: center; }
+.wx-bt__block--pressure { width: 142px; height: 86px; justify-content: center; }
+
+.wx-bt__pair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100px;
+  height: 86px;
+}
+.wx-bt__label,
+.wx-bt__value {
+  display: block;
+  font-size: var(--fs-36);
+  line-height: 43px;
+}
+.wx-bt__label { font-weight: 400; }
+.wx-bt__value { font-weight: 400; }
+.wx-bt__value--bold { font-weight: 700; }
+.wx-bt__mline {
+  display: block;
+  font-size: var(--fs-32);
+  font-weight: 400;
+  line-height: 38px;
+}
+
+/* precipitation: five segments of 29 px, 20 px high */
+.wx-seg {
+  display: flex;
+  gap: 2.75px;
+  width: 156px;
+  height: 20px;
+}
+.wx-seg__cell {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 20px;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: #d9d9d9;
+}
+.wx-seg__fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--wx-f, 0) * 100%);
+  border-radius: 20px;
+  background-color: #1e7fcc;
+}
+
+/* chance of rain: the figure in Afacad Bold 48 and a track filled to the percentage */
+.wx-bt__big {
+  display: block;
+  height: 64px;
+  font-family: "Afacad", var(--f-ui);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 64px;
+}
+.wx-track {
+  position: relative;
+  display: block;
+  width: 156px;
+  height: 20px;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: #d9d9d9;
+}
+.wx-track__fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--wx-p, 0) * 1%);
+  border-radius: 20px;
+  background-color: #1e7fcc;
+}
+
+/* sunset and sunrise: the artwork is a little larger than its box (Figma insets 0 -0.17% -0.73% -0.29% and 0 -0.29% -0.75% -0.29%) */
+.wx-bt__sun {
+  position: relative;
+  display: block;
+  flex: none;
+}
+.wx-bt__sun .wx-bt__img {
+  position: absolute;
+  top: 0;
+}
+.wx-bt__sun--sunset { width: 179.969px; height: 70.745px; }
+.wx-bt__sun--sunset .wx-bt__img { left: -0.29%; width: 100.46%; height: 100.73%; }
+.wx-bt__sun--sunrise { width: 179.764px; height: 82.355px; }
+.wx-bt__sun--sunrise .wx-bt__img { left: -0.29%; width: 100.58%; height: 100.75%; }
+.wx-bt__sunlabel {
+  display: block;
+  font-size: var(--fs-36);
+  line-height: 43px;
+  white-space: nowrap;
+}
+.wx-bt--sunset .wx-bt__sunlabel { margin-top: 9px; }
+.wx-bt--sunrise .wx-bt__sunlabel { margin-top: 5px; }
+
+.wx-moon {
+  display: block;
+  flex: none;
+}
+
+/* states (PROPOSAL) */
+.wx-bt:hover,
+.wx-bt.is-hover {
+  background-color: #badfff80;
+}
+.wx-bt:active,
+.wx-bt.is-pressed {
+  transform: scale(0.98);
+}
+.wx-bt[aria-pressed="true"] {
+  background-color: #badfff80;
+}
+.wx-bt[aria-pressed="true"]:not(.wx-bt--sunset):not(.wx-bt--sunrise) {
+  box-shadow: inset 0 0 0 5px var(--c-line), 0 11.681px 46.726px 0 #00000026;
+}
+.wx-bt--sunset[aria-pressed="true"],
+.wx-bt--sunrise[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 5px var(--c-line), 0 10.623px 42.491px 0 #00000026;
+}
+.wx-bt.is-focus {
+  outline: 4px solid var(--c-focus);
+  outline-offset: 4px;
+}
+:lang(en) .wx-bt__sunlabel { text-transform: uppercase; }
+

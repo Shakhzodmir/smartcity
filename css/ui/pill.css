@@ -1,0 +1,38 @@
+/* ui.pill: the "more" pill (159 x 46, radius 20, Bold 32 px). */
+.ui-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 159px;
+  height: 46px;
+  padding: 3px 20px;
+  font-size: var(--fs-32);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-shadow: var(--sh-text);
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+/* the Figma pill is 46 px high; the touch target is 80 px (an invisible area around it) */
+.ui-pill::after {
+  content: "";
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: -17px;
+  bottom: -17px;
+}
+.ui-pill:hover,
+.ui-pill.is-hover {
+  background-color: #badfff80;
+}
+.ui-pill:active,
+.ui-pill.is-pressed {
+  transform: scale(0.97);
+}
+.ui-pill.is-focus {
+  outline: 4px solid var(--c-focus);
+  outline-offset: 4px;
+}

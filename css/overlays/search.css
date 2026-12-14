@@ -1,0 +1,42 @@
+/*
+ * Search window (Figma 1:33405, Korean MAIN 1:4152): 1159 x 365; the field is at y 223..310 of the window (the title row above it is 168 px high).
+ * Under the field (PROPOSAL, Figma shows no results) comes the result list: the window grows downwards, the list scrolls (hidden scroll bar, like the
+ * content region) when it is longer than 1400 px. data-search-hit is the short glow a result puts on the card it leads to (js/overlays/search-goto.js).
+ */
+.ov-win--search {
+  --ov-head-h: 168px;
+  --ov-min-h: 365px;
+}
+.ov-search__panel {
+  position: relative;
+}
+.ov-search__list {
+  position: relative;
+  max-height: 1400px;
+  margin-top: 34px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  touch-action: pan-y;
+}
+.ov-search__list::-webkit-scrollbar {
+  display: none;
+}
+.ov-search__message {
+  margin-top: 34px;
+}
+
+[data-search-hit] {
+  animation: ov-hit 1800ms ease-out;
+}
+@keyframes ov-hit {
+  0% { box-shadow: 0 0 0 0 #ffe066, 0 0 0 0 #ffe06600; }
+  15% { box-shadow: 0 0 0 8px #ffe066, 0 0 60px 16px #ffe066aa; }
+  100% { box-shadow: 0 0 0 0 #ffe06600, 0 0 0 0 #ffe06600; }
+}
+#stage[data-reduced="1"] [data-search-hit] {
+  animation: none;
+  outline: 6px solid #ffe066;
+  outline-offset: 4px;
+}

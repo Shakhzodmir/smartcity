@@ -1,0 +1,71 @@
+/* ui.chip: small glass chips (docs: 80 px high on the bus cards, 54 px on the metro cards). */
+.ui-chip {
+  --ui-chip-emoji: 39.234px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+  height: 80px;
+  min-width: var(--ui-chip-w, 0); /* the Figma width is a minimum: a longer text (English) makes the chip grow instead of overflowing */
+  padding: 9px 20px;
+  font-size: var(--fs-36);
+  line-height: 1.1;
+  white-space: nowrap;
+  text-shadow: var(--sh-text);
+}
+.ui-chip__icon--emoji {
+  font-size: var(--ui-chip-emoji);
+  line-height: 1;
+}
+.ui-chip--temp {
+  padding-left: 25px;
+  padding-right: 25px;
+  font-size: var(--fs-40);
+  font-weight: 700;
+}
+.ui-chip--metro {
+  height: 54px;
+  padding: 3px 11px;
+  font-size: var(--fs-31);
+  border-color: var(--c-line-mid);
+  box-shadow: var(--sh-chip);
+  text-shadow: none;
+}
+
+/* ---- additive since the shell review (SV-11): the Figma box model, only for chips that ask for it (prop exact) and the new 'arrival' variant ----
+   Figma measures every child from the OUTER edge of the chip, so the 1 px glass border counts as padding: a padding of 19 px puts the content
+   at x 20. The emoji sits in a fixed box (the OS emoji is wider than its font size: 53.9 px at 39.234 px in Segoe UI Emoji) and is centred in it,
+   an overflowing glyph spills out evenly on both sides; the text box follows without a gap. */
+.ui-chip--exact {
+  --ui-chip-icon-w: 40px;
+  justify-content: flex-start; /* the Figma chip hugs its content; a minimum width that is wider stays empty on the right */
+  gap: 0;
+  padding-left: 19px;
+  padding-right: 19px;
+}
+.ui-chip--exact .ui-chip__icon--emoji {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--ui-chip-icon-w);
+  margin-right: -1px; /* Figma: emoji box x 20 .. 60, text box at x 59 */
+}
+/* temp chip: icon box 39 px at x 25, text box at x 83 (19 px between them), 25 px on the right */
+.ui-chip--exact.ui-chip--temp {
+  --ui-chip-icon-w: 39px;
+  gap: 19px;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+.ui-chip--exact.ui-chip--temp .ui-chip__icon--emoji {
+  margin-right: 0;
+}
+/* arrival chip: no icon (the emoji is part of the text), text box at x 7 */
+.ui-chip--arrival {
+  justify-content: center;
+  gap: 0;
+  padding-left: 6px;
+  padding-right: 6px;
+}

@@ -1,0 +1,57 @@
+/*
+ * Sky effects (area fx): the static sky grade under the weather canvas (js/features/fx-sky.js). PROPOSAL: Figma has only the clear, snow and overcast
+ * skies; rain, storm and the night look are added here. Each layer is a dark gradient from the top, a cool mist at the bottom and a vignette; the
+ * layers sit between the sky photo (z bg) and the canvas (z fx), so the glass of the content blurs them like the photo. Hidden with fx = off.
+ */
+.fx-sky {
+  --fx-z-sky: calc(var(--z-fx) - 1);
+  position: absolute;
+  inset: 0;
+  z-index: var(--fx-z-sky);
+  overflow: hidden;
+  pointer-events: none;
+}
+.fx-sky__layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+/* rain: the overcast photo, a little darker and bluer from the top, mist near the bottom */
+.fx-sky__layer--rain {
+  background:
+    radial-gradient(ellipse 85% 70% at 50% 42%, rgba(8, 16, 30, 0) 52%, rgba(8, 16, 30, 0.34) 100%),
+    linear-gradient(180deg, rgba(30, 46, 72, 0.34) 0%, rgba(56, 78, 104, 0.1) 52%, rgba(140, 164, 188, 0.2) 100%);
+}
+
+/* storm: dark violet-blue from the top, a heavy vignette */
+.fx-sky__layer--storm {
+  background:
+    radial-gradient(ellipse 85% 70% at 50% 40%, rgba(4, 6, 16, 0) 46%, rgba(4, 6, 16, 0.55) 100%),
+    linear-gradient(180deg, rgba(14, 12, 36, 0.5) 0%, rgba(22, 28, 52, 0.26) 55%, rgba(34, 48, 70, 0.3) 100%);
+}
+
+/* night (over any sky; the shell's navy overlay is underneath): a glow of blue at the horizon and dark edges */
+.fx-sky__layer--night {
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 42%, rgba(0, 4, 18, 0) 50%, rgba(0, 4, 18, 0.42) 100%),
+    linear-gradient(180deg, rgba(2, 6, 24, 0.3) 0%, rgba(2, 6, 24, 0) 40%, rgba(36, 76, 150, 0.2) 100%);
+}
+
+#stage[data-wx="rain"] .fx-sky__layer--rain,
+#stage[data-wx="storm"] .fx-sky__layer--storm,
+#stage[data-day="night"] .fx-sky__layer--night {
+  opacity: 1;
+}
+/* the shell's night overlay is already dark: a wet or stormy night needs less of the grade on top */
+#stage[data-day="night"][data-wx="rain"] .fx-sky__layer--rain {
+  opacity: 0.55;
+}
+#stage[data-day="night"][data-wx="storm"] .fx-sky__layer--storm {
+  opacity: 0.65;
+}
+
+#stage[data-fx="off"] .fx-sky {
+  display: none;
+}

@@ -1,0 +1,169 @@
+/*
+ * ov.check, ov.select, ov.segmented: the controls of the settings window.
+ * Figma 1:34114 (checkbox rows: 34 px box, 25 px gap, 48 px Regular label, white), 1:34127 (select: fill #d9d9d9b3, border 1 px #ffffffbf, radius 25,
+ * padding 27 / 15, value 48 px black, chevron 37 x 26 black stroke 4.3 px pointing down). The segmented control is a PROPOSAL in the same language;
+ * its checked colour is the blue of the checked box (#1E7FCC).
+ */
+
+/* ---- checkbox row ---- */
+.ov-check {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  width: 100%;
+  min-height: calc(64px * var(--text-scale, 1));
+  font-size: calc(48px * var(--ov-ko, 1) * var(--text-scale, 1));
+  line-height: calc(57.6px * var(--text-scale, 1));
+  color: var(--c-white);
+  text-align: left;
+}
+.ov-check__box {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  background: url(../../assets/overlays/ov-box.svg) center / 32px 32px no-repeat;
+}
+.ov-check[aria-checked="true"] .ov-check__box {
+  background-image: url(../../assets/overlays/ov-check.svg);
+  background-size: 34px 34px;
+}
+.ov-check:hover .ov-check__box,
+.ov-check.is-hover .ov-check__box {
+  filter: brightness(1.15);
+}
+.ov-check.is-focus {
+  outline: 4px solid var(--c-focus);
+  outline-offset: 4px;
+}
+
+/* ---- select ---- */
+.ov-select {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.ov-select__label,
+.ov-seg__label {
+  font-size: calc(48px * var(--ov-ko, 1) * var(--text-scale, 1));
+  line-height: calc(57.6px * var(--text-scale, 1));
+  color: var(--c-white);
+}
+.ov-select__wrap {
+  position: relative;
+  margin-top: 39px;
+}
+.ov-select__btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: calc(80px * var(--text-scale, 1));
+  padding: 0 26px 0 29px;
+  border: 1px solid #ffffffbf;
+  border-radius: 25px;
+  background-color: #d9d9d9b3;
+  color: #000;
+  font-size: calc(48px * var(--ov-ko, 1) * var(--text-scale, 1));
+  line-height: 1.2;
+  text-align: left;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.ov-select__btn:hover,
+.ov-select__btn.is-hover,
+.ov-select[data-open="true"] .ov-select__btn {
+  background-color: #e6e6e6cc;
+}
+.ov-select__chev {
+  flex: none;
+  width: 41px;
+  height: 30px;
+  margin-right: -4px;
+  background: url(../../assets/overlays/ov-chevron.svg) center / 100% 100% no-repeat;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.ov-select[data-open="true"] .ov-select__chev {
+  transform: rotate(180deg);
+}
+.ov-select__list {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border: 1px solid #ffffffbf;
+  border-radius: 25px;
+  background-color: #12497ef2;
+  box-shadow: 0 16px 48px #00000066;
+  animation: ov-rise 190ms var(--ease-out);
+}
+.ov-select__opt {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: calc(80px * var(--text-scale, 1));
+  padding: 0 22px;
+  border-radius: 18px;
+  color: var(--c-white);
+  font-size: calc(48px * var(--ov-ko, 1) * var(--text-scale, 1));
+  line-height: 1.2;
+  text-align: left;
+}
+.ov-select__opt:hover,
+.ov-select__opt:focus-visible {
+  background-color: #ffffff26;
+}
+.ov-select__opt[aria-selected="true"] {
+  background-color: #1e7fcc;
+  font-weight: 700;
+}
+.ov-select__opt[aria-selected="true"]::after {
+  content: "✓";
+  margin-left: auto;
+  font-size: 0.8em;
+}
+.ov-select__opt:focus-visible {
+  outline-offset: -4px;
+}
+
+/* ---- segmented ---- */
+.ov-seg {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.ov-seg__list {
+  display: flex;
+  gap: 16px;
+  margin-top: 18px;
+}
+.ov-seg__opt {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: calc(80px * var(--text-scale, 1));
+  padding: 4px 18px 6px;
+  border: 1px solid #ffffffbf;
+  border-radius: 25px;
+  background-color: #badfff33;
+  font-size: calc(42px * var(--ov-ko, 1) * var(--text-scale, 1));
+  line-height: 1.2;
+  color: var(--c-white);
+  text-align: center;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.ov-seg__opt:hover,
+.ov-seg__opt.is-hover {
+  background-color: #badfff66;
+}
+.ov-seg__opt[aria-checked="true"] {
+  border-color: #fff;
+  background-color: #1e7fcc;
+  font-weight: 700;
+}
+.ov-seg__opt[aria-checked="true"]::before {
+  content: "✓ ";
+}

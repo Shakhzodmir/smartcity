@@ -1,0 +1,59 @@
+/* ui.window: the frame of search, emergency and settings (PROPOSAL, not in Figma). */
+.ui-window {
+  display: flex;
+  flex-direction: column;
+  width: 1200px;
+  max-width: 1600px;
+  max-height: 2600px;
+  border: 2px solid var(--c-line);
+  border-radius: var(--r-22);
+  background-color: var(--c-window);
+  -webkit-backdrop-filter: blur(var(--blur-5));
+  backdrop-filter: blur(var(--blur-5));
+  box-shadow: var(--sh-window);
+  color: var(--c-white);
+  overflow: hidden;
+}
+.ui-window--wide {
+  width: 1500px;
+}
+.ui-window__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-30);
+  padding: 30px 40px 20px;
+  border-bottom: 1px solid var(--c-line-faint);
+}
+.ui-window__title {
+  font-size: var(--fs-64);
+  font-weight: 700;
+  line-height: 1.1;
+  text-shadow: var(--sh-text);
+}
+.ui-window__close {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border: 2px solid var(--c-line);
+  border-radius: var(--r-round);
+  background-color: var(--c-glass);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.ui-window__close:hover {
+  background-color: #badfff80;
+}
+.ui-window__close-x {
+  font-size: var(--fs-64);
+  line-height: 1;
+}
+.ui-window__body {
+  min-height: 0;
+  padding: 30px 40px 40px;
+  overflow-y: auto;
+  font-size: var(--fs-36);
+  line-height: 1.3;
+}

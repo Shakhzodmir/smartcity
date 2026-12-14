@@ -1,0 +1,64 @@
+/* The AI voice screen (js/features/voice*.js): the layer that covers the content region of the shell while it is open. */
+
+/* the layer: exactly the content region of the shell (stage x 239..1682, y 518..3370), above the tab panels, below the rail and the windows */
+.vo-screen {
+  position: absolute;
+  left: 239px;
+  top: 518px;
+  z-index: calc(var(--z-content) + 5);
+  box-sizing: border-box;
+  width: 1443px;
+  height: 2852px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  touch-action: pan-y;
+  color: var(--c-white);
+  font-family: var(--f-ui);
+}
+.vo-screen::-webkit-scrollbar {
+  display: none;
+}
+/* the panels of the Figma frame start 4 px inside the region: x 243 */
+.vo-screen__stack {
+  box-sizing: border-box;
+  width: 1443px;
+  padding: 0 4px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.vo-screen__stack > .vo-panel {
+  flex: none;
+  width: 1435px;
+}
+/* the vertical rhythm of the frame: panel, 16, panel, 0, panel, 16, cards, 32, panel (Figma tops 518 / 791 / 983 / 1625 / 2531) */
+.vo-screen__stack > .vo-cmd {
+  margin-top: 16px;
+}
+.vo-screen__stack > .vo-cards {
+  margin-top: 16px;
+  flex: none;
+}
+.vo-screen__stack > .vo-answer {
+  margin-top: 32px;
+}
+.vo-screen__stack > .vo-chips {
+  flex: none;
+  margin-top: 24px;
+}
+/* a question without a route (weather, next bus, news ...): no journey and no cards, the answer follows the command panel */
+.vo-screen[data-mode="info"] .vo-journey,
+.vo-screen[data-mode="info"] .vo-cards {
+  display: none;
+}
+.vo-screen[data-mode="info"] .vo-answer {
+  margin-top: 16px;
+}
+
+/* while the voice screen is open the tab panels behind it are hidden (their controls are out of reach) */
+#stage.vo-active .sh-content {
+  visibility: hidden;
+}

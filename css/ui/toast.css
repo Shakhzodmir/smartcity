@@ -1,0 +1,30 @@
+/* Toasts (core/toast.js): short messages at the bottom of the stage. */
+.ui-toast-host {
+  position: absolute;
+  left: 50%;
+  bottom: 120px;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-15);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.ui-toast {
+  min-width: 560px;
+  max-width: 1300px;
+  padding: 24px 48px;
+  border: 2px solid var(--c-line);
+  border-left-width: 12px;
+  border-radius: var(--r-20);
+  background: var(--c-toast);
+  color: var(--c-white);
+  font-size: var(--fs-40);
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: var(--sh-text);
+}
+.ui-toast--ok { border-left-color: var(--c-ok); }
+.ui-toast--warn { border-left-color: var(--c-warn); }
+.ui-toast--info { border-left-color: var(--c-route-blue); }

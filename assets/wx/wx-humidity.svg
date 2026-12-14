@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="54.2945" height="81.9354" viewBox="0 0 54.2945 81.9354" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="kaplya">
+<g id="Ellipse 9">
+<ellipse cx="27.1471" cy="57.2561" rx="23.6217" ry="24.6793" fill="#9CC9FF"/>
+<mask id="stroke0_0_11" fill="white">
+<path d="M50.7687 57.2561C50.7687 70.8861 40.193 81.9354 27.1471 81.9354C14.1012 81.9354 3.52543 70.8861 3.52543 57.2561C3.52543 43.6261 14.1012 32.5768 27.1471 32.5768C40.193 32.5768 50.7687 43.6261 50.7687 57.2561Z"/>
+</mask>
+<ellipse cx="27.1471" cy="57.2561" rx="23.6217" ry="24.6793" stroke-width="7.89739" stroke="#1E7FCC" mask="url(#stroke0_0_11)"/>
+</g>
+<g id="Polygon 7">
+<use xlink:href="#stroke1_0_11" fill="#9CC9FF"/>
+<mask id="stroke2_0_11" fill="white">
+<use xlink:href="#stroke1_0_11"/>
+</mask>
+<path d="M8.02854 51.4035H46.266C48.3202 51.4035 49.6853 49.278 48.8309 47.4099L29.7122 5.6081C28.7076 3.4116 25.5869 3.4116 24.5823 5.6081L5.46359 47.4099C4.60921 49.278 5.97437 51.4035 8.02854 51.4035Z" stroke-width="7.89739" stroke="#1E7FCC" mask="url(#stroke2_0_11)"/>
+</g>
+<path id="Vector 6" d="M46.0443 51.4036L44.493 47.4549H9.80089L8.24962 51.4036H46.0443Z" fill="#9CC9FF"/>
+<path id="Vector 5" d="M20.1666 50.5574C11.4953 62.5445 23.9741 68.0444 23.9741 68.0444" stroke-width="3.94869" stroke-linecap="round" stroke="#1E7FCC"/>
+</g>
+<defs>
+<path id="stroke1_0_11" d="M24.5823 5.6081C25.5869 3.4116 28.7076 3.4116 29.7122 5.6081L48.8309 47.4099C49.6853 49.278 48.3202 51.4035 46.266 51.4035H8.02854C5.97437 51.4035 4.60921 49.278 5.46359 47.4099L24.5823 5.6081Z"/>
+</defs>
+</svg>

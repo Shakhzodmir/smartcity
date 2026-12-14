@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>QA fixture: a page that hangs</title></head>
+<body>
+<button data-qa="hang" style="min-height:44px;min-width:44px">Hang the page</button>
+<script>
+  document.querySelector('[data-qa=hang]').addEventListener('click', () => { while (true) { /* never returns */ } });
+</script>
+</body></html>

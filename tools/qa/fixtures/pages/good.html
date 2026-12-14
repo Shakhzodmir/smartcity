@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA fixture: good page</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.4 system-ui, sans-serif; color: #112; background: #f4f6fb; }
+  header, main { padding: 12px 16px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: #fff; }
+  h1 { margin: 0; font-size: 20px; animation: fadein .3s ease-out; }
+  section { background: #fff; border-radius: 8px; padding: 12px; margin: 10px 0; }
+  h2 { margin: 0 0 8px; font-size: 14px; color: #556; text-transform: uppercase; }
+  button, input { font: inherit; min-height: 44px; padding: 6px 14px; border-radius: 6px; border: 1px solid #99a; background: #fff; }
+  button { min-width: 44px; cursor: pointer; }
+  button:hover { background: #eef; }
+  input { width: 100%; max-width: 320px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  [data-qa=dialog] { position: fixed; inset: 20% 8% auto 8%; background: #fff; border: 2px solid #335; border-radius: 10px; padding: 16px; z-index: 10; opacity: 1; transition: opacity .25s; }
+  [data-qa=dialog][hidden] { display: none; }
+  [data-qa=dialog].entering { opacity: 0; }
+  [data-qa=tooltip] { margin-left: 8px; padding: 4px 8px; background: #223; color: #fff; border-radius: 4px; }
+  [data-qa=tooltip][hidden] { display: none; }
+  [data-qa=carousel] { height: 90px; border: 2px dashed #789; border-radius: 8px; overflow: hidden; touch-action: pan-y; user-select: none; position: relative; }
+  [data-qa=carousel] .slide { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-size: 28px; }
+  [data-qa=carousel] .slide.on { display: flex; }
+  [data-qa=drag-track] { position: relative; height: 44px; background: #dde; border-radius: 22px; touch-action: none; }
+  [data-qa=drag-handle] { position: absolute; top: 0; left: 0; width: 44px; height: 44px; border-radius: 22px; background: #335; touch-action: none; }
+  [data-qa=wheel-box] { height: 70px; overflow: auto; border: 1px solid #99a; border-radius: 8px; padding: 8px; }
+  [data-qa=panel] { height: 60px; background: #cde; border-radius: 8px; transform: translateX(-120%); opacity: 0; transition: transform .4s ease, opacity .4s ease; }
+  [data-qa=panel].open { transform: none; opacity: 1; }
+  [data-qa=spinner] { display: inline-block; width: 22px; height: 22px; border: 3px solid #335; border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; vertical-align: middle; }
+  body.qa [data-qa=spinner] { animation-play-state: paused; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 data-qa="title" data-i18n="title">Fixture app</h1>
+  <div class="row" role="group" aria-label="Language">
+    <button data-qa="lang-en" data-lang="en">EN</button>
+    <button data-qa="lang-ko" data-lang="ko">한국어</button>
+    <button data-qa="lang-ru" data-lang="ru">RU</button>
+  </div>
+</header>
+
+<main id="main">
+  <section>
+    <h2 data-i18n="sectionDialog">Dialog and focus</h2>
+    <div class="row">
+      <button data-qa="open-dialog" data-i18n="open">Open dialog</button>
+      <span data-qa="greeting" aria-live="polite"></span>
+      <button data-qa="reset" data-i18n="reset">Reset</button>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="sectionInput">Text input and shortcuts</h2>
+    <input data-qa="search" type="search" aria-label="Search places" placeholder="Search (Ctrl+K)">
+    <div data-qa="search-echo" aria-live="polite"></div>
+    <div>Last shortcut: <span data-qa="shortcut-log">none</span></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="sectionPointer">Hover, tap, wheel</h2>
+    <div class="row">
+      <button data-qa="hover-card" aria-describedby="tip">Hover me</button><span id="tip" role="tooltip" data-qa="tooltip" hidden>Tooltip</span>
+      <button data-qa="tap-pad">Tap me</button><span data-qa="tap-info">taps 0</span>
+    </div>
+    <div data-qa="wheel-box" tabindex="0" aria-label="Wheel area"><div style="height:300px">Scroll or wheel here</div></div>
+    <div>Wheel total: <span data-qa="wheel-value">0</span></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="sectionGesture">Swipe and drag</h2>
+    <div data-qa="carousel" tabindex="0" role="group" aria-label="Carousel">
+      <div class="slide on">Slide 1</div><div class="slide">Slide 2</div><div class="slide">Slide 3</div>
+    </div>
+    <div data-qa="carousel-index">1 / 3</div>
+    <div data-qa="drag-track"><div data-qa="drag-handle" role="slider" tabindex="0" aria-label="Level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>
+    <div>Level: <span data-qa="drag-value">0</span></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="sectionAnim">Animation</h2>
+    <div class="row">
+      <button data-qa="toggle-panel" aria-expanded="false" data-i18n="toggle">Toggle panel</button>
+      <span data-qa="spinner" role="img" aria-label="Working"></span>
+    </div>
+    <div data-qa="panel">Sliding panel</div>
+  </section>
+
+  <section>
+    <h2 data-i18n="sectionApi">Network</h2>
+    <div class="row">
+      <button data-qa="load-weather" data-i18n="weather">Load weather</button>
+      <span data-qa="weather" aria-live="polite">-</span>
+      <span data-qa="weather-error" hidden></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Clock and random (?qa=1 freezes both)</h2>
+    <div class="row">
+      <span>Clock: <b data-qa="clock"></b></span>
+      <button data-qa="lucky">Lucky number</button><span data-qa="lucky-value">-</span>
+    </div>
+  </section>
+</main>
+
+<div data-qa="dialog" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title" hidden>
+  <h2 id="dlg-title" data-i18n="dialogTitle">Your name</h2>
+  <div class="row">
+    <input data-qa="dialog-name" type="text" aria-label="Your name">
+    <button data-qa="dialog-save" data-i18n="save">Save</button>
+    <button data-qa="dialog-close" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const qa = new URLSearchParams(location.search).get('qa') === '1';
+  document.body.classList.toggle('qa', qa);
+  const $ = (id) => document.querySelector(`[data-qa="${id}"]`);
+
+  // ---- ?qa=1: seeded randomness and a frozen clock that only moves with __AION.tick() ----
+  let seed = 42;
+  const seeded = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  let fake = Date.UTC(2026, 0, 15, 0, 30, 0); // 09:30 in Seoul
+  const RealDate = Date;
+  if (qa) {
+    Math.random = seeded;
+    window.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [fake])); } static now() { return fake; } };
+  }
+  const drawClock = () => { $('clock').textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Seoul' }); };
+  drawClock();
+  if (!qa) setInterval(drawClock, 1000);
+
+  // ---- language switch ----
+  const TEXT = {
+    en: { title: 'Fixture app', open: 'Open dialog', reset: 'Reset', save: 'Save', close: 'Close', weather: 'Load weather', toggle: 'Toggle panel', dialogTitle: 'Your name', hello: 'Hello', sectionDialog: 'Dialog and focus', sectionInput: 'Text input and shortcuts', sectionPointer: 'Hover, tap, wheel', sectionGesture: 'Swipe and drag', sectionAnim: 'Animation', sectionApi: 'Network' },
+    ko: { title: '픽스처 앱', open: '대화상자 열기', reset: '초기화', save: '저장', close: '닫기', weather: '날씨 불러오기', toggle: '패널 전환', dialogTitle: '이름', hello: '안녕하세요', sectionDialog: '대화상자와 포커스', sectionInput: '입력과 단축키', sectionPointer: '호버, 탭, 휠', sectionGesture: '스와이프와 드래그', sectionAnim: '애니메이션', sectionApi: '네트워크' },
+    ru: { title: 'Тестовое приложение', open: 'Открыть диалог', reset: 'Сброс', save: 'Сохранить', close: 'Закрыть', weather: 'Загрузить погоду', toggle: 'Переключить панель', dialogTitle: 'Ваше имя', hello: 'Привет', sectionDialog: 'Диалог и фокус', sectionInput: 'Ввод и горячие клавиши', sectionPointer: 'Наведение, касание, колесо', sectionGesture: 'Свайп и перетаскивание', sectionAnim: 'Анимация', sectionApi: 'Сеть' },
+  };
+  const state = { lang: 'en', name: '', dialogOpen: false, panelOpen: false, slide: 0, level: 0, taps: 0, wheel: 0, shortcut: 'none', weather: null };
+  const T = (key) => TEXT[state.lang][key];
+  function setLang(lang) {
+    state.lang = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = T(el.dataset.i18n); });
+    document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    drawGreeting();
+  }
+  const drawGreeting = () => { $('greeting').textContent = state.name ? `${T('hello')}, ${state.name}` : ''; };
+  document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+  // ---- dialog with focus handling ----
+  const dlg = $('dialog');
+  let opener = null;
+  const focusables = () => [...dlg.querySelectorAll('button, input')];
+  function openDialog() {
+    opener = document.activeElement;
+    state.dialogOpen = true;
+    dlg.hidden = false;
+    dlg.classList.add('entering');
+    document.getElementById('main').inert = true;
+    requestAnimationFrame(() => requestAnimationFrame(() => dlg.classList.remove('entering')));
+    $('dialog-name').focus();
+  }
+  function closeDialog() {
+    state.dialogOpen = false;
+    dlg.hidden = true;
+    document.getElementById('main').inert = false;
+    if (opener && opener.focus) opener.focus();
+  }
+  $('open-dialog').addEventListener('click', openDialog);
+  $('dialog-close').addEventListener('click', closeDialog);
+  $('dialog-save').addEventListener('click', () => { state.name = $('dialog-name').value.trim(); drawGreeting(); closeDialog(); });
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeDialog(); return; }
+    if (e.key !== 'Tab') return;
+    const list = focusables();
+    const first = list[0], last = list[list.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  $('reset').addEventListener('click', () => { state.name = ''; $('dialog-name').value = ''; $('search').value = ''; $('search-echo').textContent = ''; drawGreeting(); });
+
+  // ---- search input and shortcuts ----
+  const PLACES = ['Seoul', 'Busan', 'Incheon', '서울', '부산', '서울역'];
+  $('search').addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    const hits = q ? PLACES.filter((p) => p.toLowerCase().includes(q)) : [];
+    $('search-echo').textContent = q ? `Found ${hits.length} for "${e.target.value}"` : '';
+  });
+  document.addEventListener('keydown', (e) => {
+    const combo = [e.ctrlKey && 'ctrl', e.altKey && 'alt', e.shiftKey && 'shift', e.key.length === 1 ? e.key.toLowerCase() : e.key].filter(Boolean).join('+');
+    if (e.ctrlKey && e.key === 'k') { e.preventDefault(); $('search').focus(); }
+    else if (e.altKey && e.key === 'l') { const order = ['en', 'ko', 'ru']; setLang(order[(order.indexOf(state.lang) + 1) % 3]); }
+    else if (e.key === 'F2') { e.preventDefault(); }
+    else if (e.key === 'ArrowRight' && document.activeElement === $('carousel')) goSlide(state.slide + 1);
+    else if (e.key === 'ArrowLeft' && document.activeElement === $('carousel')) goSlide(state.slide - 1);
+    if (['ctrl+k', 'alt+l', 'F2', 'ctrl+shift+p'].includes(combo)) { state.shortcut = combo; $('shortcut-log').textContent = combo; }
+  });
+
+  // ---- hover ----
+  const tip = $('tooltip');
+  const hoverCard = $('hover-card');
+  const showTip = (on) => { tip.hidden = !on; };
+  hoverCard.addEventListener('mouseenter', () => showTip(true));
+  hoverCard.addEventListener('mouseleave', () => showTip(false));
+  hoverCard.addEventListener('focus', () => showTip(true));
+  hoverCard.addEventListener('blur', () => showTip(false));
+
+  // ---- tap / click ----
+  let lastPointer = 'none';
+  $('tap-pad').addEventListener('pointerdown', (e) => { lastPointer = e.pointerType; });
+  $('tap-pad').addEventListener('click', () => { state.taps++; $('tap-info').textContent = `taps ${state.taps} (${lastPointer})`; });
+
+  // ---- wheel ----
+  $('wheel-box').addEventListener('wheel', (e) => { state.wheel += Math.round(e.deltaY); $('wheel-value').textContent = String(state.wheel); }, { passive: true });
+
+  // ---- carousel: swipe or mouse drag with pointer events ----
+  const slides = [...document.querySelectorAll('[data-qa=carousel] .slide')];
+  function goSlide(i) {
+    state.slide = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, n) => s.classList.toggle('on', n === state.slide));
+    $('carousel-index').textContent = `${state.slide + 1} / ${slides.length}`;
+  }
+  let startX = null;
+  const car = $('carousel');
+  car.addEventListener('pointerdown', (e) => { startX = e.clientX; car.setPointerCapture(e.pointerId); });
+  car.addEventListener('pointerup', (e) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 40) goSlide(state.slide + (dx < 0 ? 1 : -1));
+  });
+  car.addEventListener('pointercancel', () => { startX = null; });
+
+  // ---- drag handle ----
+  const track = $('drag-track'), handle = $('drag-handle');
+  let dragging = false;
+  function setLevel(v) {
+    state.level = Math.max(0, Math.min(100, Math.round(v)));
+    handle.style.left = `${(track.clientWidth - handle.offsetWidth) * (state.level / 100)}px`;
+    handle.setAttribute('aria-valuenow', String(state.level));
+    $('drag-value').textContent = String(state.level);
+  }
+  const fromX = (clientX) => { const r = track.getBoundingClientRect(); return ((clientX - r.left - handle.offsetWidth / 2) / (r.width - handle.offsetWidth)) * 100; };
+  handle.addEventListener('pointerdown', (e) => { dragging = true; handle.setPointerCapture(e.pointerId); });
+  handle.addEventListener('pointermove', (e) => { if (dragging) setLevel(fromX(e.clientX)); });
+  handle.addEventListener('pointerup', () => { dragging = false; });
+  handle.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') setLevel(state.level + 5); if (e.key === 'ArrowLeft') setLevel(state.level - 5); });
+
+  // ---- animation ----
+  $('toggle-panel').addEventListener('click', () => {
+    state.panelOpen = !state.panelOpen;
+    $('panel').classList.toggle('open', state.panelOpen);
+    $('toggle-panel').setAttribute('aria-expanded', String(state.panelOpen));
+  });
+
+  // ---- network: a fetch that tests stub with route() ----
+  $('load-weather').addEventListener('click', async () => {
+    $('weather').textContent = 'Loading...';
+    $('weather-error').hidden = true;
+    try {
+      const res = await fetch('https://api.aion-demo.test/v1/weather?city=seoul');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      state.weather = data;
+      $('weather').textContent = `${data.city} ${data.temp}°C`;
+    } catch (err) {
+      state.weather = null;
+      $('weather').textContent = '-';
+      $('weather-error').hidden = false;
+      $('weather-error').textContent = 'Weather unavailable';
+    }
+  });
+
+  // ---- lucky number (random) ----
+  $('lucky').addEventListener('click', () => { $('lucky-value').textContent = String(Math.floor(Math.random() * 1000)); });
+
+  // ---- test hooks ----
+  window.__AION = {
+    ready: true,
+    qa,
+    state: () => ({ ...state, focus: document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-qa') }),
+    tick(ms) { fake += ms; drawClock(); return fake; },
+  };
+  setLang('en');
+})();
+</script>
+</body>
+</html>

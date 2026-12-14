@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>QA fixture: covered buttons</title>
+<style>
+  body { margin: 0; }
+  button { display: block; min-height: 44px; min-width: 160px; margin: 12px; }
+  /* covers the first button for ever (y 12..56) but not the second one (from y 68) */
+  #shield { position: fixed; left: 0; top: 0; width: 100%; height: 66px; background: rgba(255, 0, 0, .1); z-index: 5; }
+  /* covers everything for 600 ms, then disappears: a click on the second button must wait for it */
+  #late-shield { position: fixed; inset: 0; background: rgba(0, 0, 255, .05); z-index: 6; }
+</style></head>
+<body>
+<button data-qa="covered">Covered forever</button>
+<button data-qa="covered-late">Covered for 600 ms</button>
+<div data-qa="clicked">none</div>
+<div id="shield" class="cover"></div>
+<div id="late-shield" class="cover"></div>
+<script>
+  setTimeout(() => document.getElementById('late-shield').remove(), 600);
+  for (const b of document.querySelectorAll('button')) b.addEventListener('click', () => { document.querySelector('[data-qa=clicked]').textContent = b.dataset.qa; });
+</script>
+</body></html>

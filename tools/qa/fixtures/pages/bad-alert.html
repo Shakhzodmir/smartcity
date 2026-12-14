@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>QA fixture: dialogs</title></head>
+<body>
+<button data-qa="ask" style="min-height:44px;min-width:44px">Ask</button>
+<div data-qa="answer">none</div>
+<script>
+  alert('deliberate alert on load');
+  document.querySelector('[data-qa=ask]').addEventListener('click', () => {
+    const yes = confirm('Really?');
+    const name = prompt('Name?', 'anon');
+    document.querySelector('[data-qa=answer]').textContent = 'confirm=' + yes + ' prompt=' + name;
+  });
+</script>
+</body></html>

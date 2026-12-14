@@ -1,0 +1,193 @@
+/*
+ * The cards of the culture tab (cu.sightCard, cu.tipsCard, cu.quoteCard, cu.placeCard) and their shared parts.
+ * A card is an <article class="cu-card ui-glass"> with one button (.cu-card__main) for the upper part and a .cu-card__details block under it.
+ * Hover, pressed and focus are drawn on the card (the button is invisible): :has() for the real states, .is-hover / .is-pressed / .is-focus
+ * for the UI Kit (docs: the state classes of the shared components).
+ */
+.cu-card {
+  position: relative;
+  color: var(--c-white);
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.cu-card__main {
+  position: relative;
+  display: flex;
+  width: 100%;
+  color: inherit;
+  text-align: left;
+  border-radius: inherit;
+}
+
+/* states: a white veil on hover, a dark one when pressed (works on the day and the night glass alike) */
+.cu-card:has(> .cu-card__main:hover),
+.cu-card.is-hover {
+  background-image: linear-gradient(#ffffff26, #ffffff26);
+}
+.cu-card:has(> .cu-card__main:active),
+.cu-card.is-pressed {
+  background-image: linear-gradient(#0000001f, #0000001f);
+  transform: scale(0.99);
+}
+.cu-card:has(> .cu-card__main:focus-visible),
+.cu-card.is-focus {
+  outline: 4px solid var(--c-focus);
+  outline-offset: 4px;
+}
+@supports selector(:has(*)) {
+  .cu-card__main:focus-visible {
+    outline: none;
+  }
+}
+
+/* the round indicator in the corner: a chevron (opens the details) or an arrow (next saying); decoration only, the button is the whole card */
+.cu-card__chev {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--c-line);
+  border-radius: 50%;
+  background-color: var(--c-glass);
+  pointer-events: none;
+}
+.cu-card__chev::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-right: 4px solid var(--c-white);
+  border-bottom: 4px solid var(--c-white);
+  transform: translate(-50%, -72%) rotate(45deg);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.cu-card__main[aria-expanded="true"] .cu-card__chev::before {
+  transform: translate(-50%, -28%) rotate(-135deg);
+}
+.cu-card__chev--next::before {
+  border-bottom: 0;
+  border-top: 4px solid var(--c-white);
+  transform: translate(-72%, -50%) rotate(45deg);
+}
+
+/* ---- the opened part ---- */
+.cu-card__details {
+  position: relative;
+}
+.cu-details {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0 26px;
+  padding: 24px 0 28px;
+  border-top: 1px solid var(--c-line-faint);
+  font-size: 30px;
+  line-height: 36px;
+  text-align: left;
+}
+.cu-details__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+.cu-details__row--foot > .cu-route {
+  margin-left: auto;
+}
+.cu-details__label {
+  font-weight: 700;
+}
+.cu-details__tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cu-details__note {
+  flex: 1 1 360px;
+  font-size: 28px;
+  line-height: 33px;
+  opacity: 0.9;
+  word-break: keep-all; /* Korean text breaks between words here (the cards from the design keep the browser default) */
+}
+
+/* square bullets as in the design (7 x 7 px, centred on the first line); the item sets --cu-lh to its line height */
+.cu-bullet {
+  position: relative;
+  display: block;
+  margin-left: 42px;
+}
+.cu-bullet::before {
+  content: "";
+  position: absolute;
+  left: -24.5px;
+  top: calc((var(--cu-lh, 33px) - 7px) / 2);
+  width: 7px;
+  height: 7px;
+  background-color: var(--c-white);
+}
+
+/* small tag (signature dish) */
+.cu-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--c-line-mid);
+  border-radius: var(--r-20);
+  background-color: var(--c-glass);
+  font-size: 30px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* opening status chip */
+.cu-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  padding: 0 22px 0 18px;
+  border: 1px solid var(--c-line-mid);
+  border-radius: var(--r-20);
+  background-color: var(--c-glass);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.cu-status__dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--c-warn);
+}
+.cu-status[data-state="open"] .cu-status__dot {
+  background-color: var(--c-ok);
+}
+
+/* the show-route pill: ui.pill is 159 x 46 with 32 px text; the English label is wider, so it may grow */
+.cu-route.ui-pill {
+  width: auto;
+  min-width: 159px;
+  padding: 3px 30px;
+}
+
+/* the route pill is 46 px high; its touch target is at least 80 px (the shared .ui-pill gives 76 to 78) */
+.cu-route.ui-pill::after {
+  top: -19px;
+  bottom: -19px;
+}
+
+/* "Demo" label: a small static glass pill */
+.cu-demo {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 14px;
+  font-size: var(--fs-20);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}

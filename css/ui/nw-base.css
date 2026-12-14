@@ -1,0 +1,33 @@
+/*
+ * NEWS tab, shared parts. Numbers come from the Figma frame "news" (.work/figma/ctx-news-clear.txt); everything marked PROPOSAL is not in Figma.
+ * Figma measures a box from its OUTER edge (borders are overlays), so a padding here is "Figma padding minus the border width".
+ * Area-local values (not shared with other areas) live here as --nw-* custom properties.
+ */
+:root {
+  --nw-gap-panels: 44px;               /* breaking panel (1065) -> right column (326) */
+  --nw-gap-history: 20px;              /* row of panels -> history panel */
+  --nw-card-w: 990px;
+  --nw-card-h: 392px;
+  --nw-sh-photo: 0 4px 4px 0 #00000040;
+  --nw-sh-link: drop-shadow(0 4px 2px #00000040);
+  --nw-up: var(--c-ok);                /* #10b981 */
+  --nw-down: var(--c-route-red);       /* #ef4444 */
+  --nw-flash-up: #10b981a6;            /* PROPOSAL: the tint of a quote tile that just moved */
+  --nw-flash-down: #ef4444a6;          /* PROPOSAL */
+  --nw-mark: var(--c-warn);            /* PROPOSAL: highlighted history fact */
+  --nw-hover: #ffffff1f;               /* PROPOSAL: hover fill of a list row */
+  --nw-pressed: #ffffff33;             /* PROPOSAL: pressed / highlighted fill of a list row */
+}
+
+/* "Demo" label: a small static glass pill (PROPOSAL: the news is simulated, docs/ARCHITECTURE.md addendum 7) */
+.nw-demo {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 28px;
+  padding: 0 14px;
+  font-size: var(--fs-20);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}

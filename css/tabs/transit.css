@@ -1,0 +1,17 @@
+/*
+ * Tab "transit": the column of cards. Figma "Frame 214" 1:30462 (x 239, w 1443) holds the pill rows, the 85 and 101 cards, the notice bar and the metro
+ * cards; the card 42 lies 4 px further right (x 243, w 1435). Every row is 10 px under the one before it; with everything closed the column is 2110 px high
+ * (the panel, 1443 x 2852, is the root). The "Demo" tag closes the column at its right edge (PROPOSAL).
+ */
+.tr-root {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 1443px;
+}
+.tr-root > .tr-demo {
+  align-self: flex-end;
+  margin-top: 2px;
+  margin-right: 5px;
+}

@@ -1,0 +1,166 @@
+/*
+ * Tab "news" (뉴스 / News): the content under the tab bar of the Figma screen "news" (frame 1:30112). Stage coordinates; the tab panel (1443 x 2852 at
+ * stage x 239, y 518) is the root, and the Figma content starts 4 px inside it (x 243).
+ *
+ *   row      the breaking-news panel (x 243, 1065 x 1825, four cards)  +  the right column "Frame 60" (x 1352, 326 wide, four small panels)
+ *   below    the history panel (x 243, y 2363 = 20 px under the row, 1436 x 664, scrolls inside)
+ *
+ * It is normal flow, not fixed positions: an opened card makes the breaking panel taller, the right column spreads (justify-between, as in Figma) and the
+ * history panel moves down. The panel is also a scroller (css/shell/content.css) when the opened card needs more than 2852 px.
+ */
+.nw-root {
+  position: relative;
+  box-sizing: border-box;
+  width: 1443px;
+  padding: 0 0 0 4px;
+}
+/*
+ * Korean text. The Figma render sets the Hangul in a fallback font whose syllables are about 0.92 em wide; Malgun Gothic (the system gothic of the
+ * kiosk) is 1 em wide, so every Korean line would be 8 % longer and wrap earlier. A small negative tracking brings the line breaks back to the ones of
+ * the Figma frame (found by trying the four body texts, the four headlines and the history facts of the frame against the line breaks of the render:
+ * letter-spacing -0.075 em and word-spacing 0.05 em for the cards, -0.07 em and 0.1 em for the long history lines). The em is the font size of the
+ * element that declares it: .nw-root and .nw-history are 40 px, so every Korean text inside computes to -3 px / +2 px (history: -2.6 px / +4 px), whatever its own
+ * size. Latin text (the quote tiles, the times, the numbers) keeps its normal spacing.
+ */
+#stage[data-lang="ko"] .nw-root {
+  letter-spacing: -0.075em;
+  word-spacing: 0.05em;
+}
+#stage[data-lang="ko"] .nw-history {
+  letter-spacing: -0.065em;
+  word-spacing: 0.1em;
+}
+#stage[data-lang="ko"] .nw-lat,
+#stage[data-lang="ko"] .nw-hrow__year,
+#stage[data-lang="ko"] .nw-quote,
+#stage[data-lang="ko"] .nw-updated,
+#stage[data-lang="ko"] .nw-demo,
+#stage[data-lang="ko"] .nw-card__new,
+#stage[data-lang="ko"] .nw-schedule__time,
+#stage[data-lang="ko"] .nw-report__num {
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+/* a run of letters or digits inside Korean text (nw.rich) stays in one piece and keeps its spacing */
+#stage[data-lang="ko"] .nw-lat {
+  white-space: nowrap;
+}
+/* the dash between the time (or the year) and the text: normal spacing; the two spaces are a little wider than the Latin font has in the schedule
+   and narrower in the history list (measured on the frame: 8 px on each side of the dash at 30 px) */
+#stage[data-lang="ko"] .nw-schedule__sep {
+  letter-spacing: normal;
+  word-spacing: 0.12em;
+}
+#stage[data-lang="ko"] .nw-hrow__sep {
+  letter-spacing: normal;
+  word-spacing: -0.04em;
+}
+
+.nw-layout {
+  display: flex;
+  align-items: stretch;
+  gap: var(--nw-gap-panels);
+}
+.nw-root > .nw-panel--history {
+  margin-top: var(--nw-gap-history);
+}
+
+/* the time of the last update, next to the "Demo" tag (PROPOSAL) */
+.nw-updated {
+  font-size: var(--fs-24);
+  line-height: 28px;
+  white-space: nowrap;
+  text-shadow: var(--sh-text-tab);
+}
+
+/* ---- today's schedule: the list is 250 px wide at x = 38, Regular 28 / 33, left aligned ---- */
+.nw-schedule {
+  width: 250px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 28px;
+  line-height: 33px;
+  text-align: left;
+}
+.nw-schedule__row {
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+/* the English lines are longer ("16:00 - Transport Policy Meeting"): the box is wider, still centred in the 326 px panel */
+#stage[data-lang="en"] .nw-schedule {
+  width: 292px;
+}
+
+/* ---- emergency: picture 242 x 173, text 284 wide (Regular 28, three lines, centred), the report row 284 x 38 ---- */
+.nw-notice__text {
+  width: 284px;
+  min-height: 99px;
+  margin: 0;
+  font-size: 28px;
+  line-height: 33px;
+  text-align: center;
+}
+#stage[data-lang="ko"] .nw-notice__text {
+  word-break: break-all;
+}
+.nw-report {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  box-sizing: border-box;
+  width: 284px;
+  height: 38px;
+  padding: 0 21px 0 56px;
+  color: #f66;
+  font-size: var(--fs-32);
+  line-height: 38px;
+  letter-spacing: inherit;
+  word-spacing: inherit;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform var(--dur-fast) var(--ease-out), filter var(--dur-fast) var(--ease-out);
+}
+/* the Figma row is 38 px high; the touch target is 80 px */
+.nw-report::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -21px;
+  bottom: -21px;
+}
+.nw-report__lead {
+  font-weight: 400;
+}
+.nw-report__num {
+  font-weight: 700;
+}
+.nw-report__icon {
+  flex: none;
+  width: 24px;
+  height: 32px;
+}
+.nw-report:hover {
+  filter: brightness(1.25);
+}
+.nw-report:active {
+  transform: scale(0.97);
+}
+/* the English words are wider than the Korean ones: the row starts further left, as in the English frame */
+#stage[data-lang="en"] .nw-report {
+  padding-left: 12px;
+}
+
+/* ---- the quote lists ---- */
+.nw-quotes {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

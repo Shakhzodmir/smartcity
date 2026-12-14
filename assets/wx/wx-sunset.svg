@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="180.79" height="71.2582" viewBox="0 0 180.79 71.2582" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Group 184">
+<g id="SUN">
+<g id="Ellipse 4">
+<use xlink:href="#stroke0_0_32" fill="url(#paint0_linear_0_32)"/>
+<mask id="stroke1_0_32" fill="white">
+<use xlink:href="#stroke0_0_32"/>
+</mask>
+<path d="M159.719 70.7223C159.719 61.4349 157.889 52.2385 154.335 43.6581C150.781 35.0776 145.572 27.2813 139.005 20.7141C132.437 14.1469 124.641 8.93755 116.061 5.38342C107.48 1.82929 98.2837 7.62939e-06 88.9963 7.62939e-06C79.709 7.62939e-06 70.5125 1.82929 61.9321 5.38342C53.3517 8.93755 45.5553 14.1469 38.9881 20.7141C32.4209 27.2813 27.2116 35.0776 23.6574 43.6581C20.1033 52.2385 18.274 61.4349 18.274 70.7223L72.737 70.6325L89.5225 59.7501L105.949 70.7223H159.719Z" stroke-width="0.410654" stroke="url(#paint1_linear_0_32)" mask="url(#stroke1_0_32)"/>
+</g>
+</g>
+<path id="Path 42" d="M180.482 69.3075H107.269L89.4841 57.5013L71.2339 69.3075L0.513272 69.3075" stroke-width="0.410654" stroke-linecap="round" stroke="white"/>
+<path id="Path 43" d="M180.277 70.7449L106.897 70.7449L89.5038 59.1439L71.6698 70.7449L0.513317 70.7449" stroke-width="1.02663" stroke-linecap="round" stroke="#4D4D4D"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_32" x1="88.9963" y1="7.62939e-06" x2="88.9963" y2="70.7223" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFE600"/>
+<stop offset="1" stop-color="#FF7A00"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_32" x1="88.9963" y1="7.62939e-06" x2="88.9963" y2="141.445" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<path id="stroke0_0_32" d="M154.335 43.6581C157.889 52.2385 159.719 61.4349 159.719 70.7223H105.949L89.5225 59.7501L72.737 70.6325L18.274 70.7223C18.274 61.4349 20.1033 52.2385 23.6574 43.6581C27.2116 35.0776 32.4209 27.2813 38.9881 20.7141C45.5553 14.1469 53.3517 8.93755 61.9321 5.38342C70.5125 1.82929 79.709 7.62939e-06 88.9963 7.62939e-06C98.2837 7.62939e-06 107.48 1.82929 116.061 5.38342C124.641 8.93755 132.437 14.1469 139.005 20.7141C145.572 27.2813 150.781 35.0776 154.335 43.6581Z"/>
+</defs>
+</svg>

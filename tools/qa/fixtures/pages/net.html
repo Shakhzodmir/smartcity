@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>QA fixture: network calls</title></head>
+<body>
+<button data-qa="call-api" style="min-height:44px;min-width:44px">Call the API</button>
+<button data-qa="call-refused" style="min-height:44px;min-width:44px">Call a closed port</button>
+<button data-qa="post-json" style="min-height:44px;min-width:44px">POST JSON</button>
+<div data-qa="result">idle</div>
+<script>
+  const out = (t) => { document.querySelector('[data-qa=result]').textContent = t; };
+  async function call(url, init) {
+    out('loading');
+    try {
+      const res = await fetch(url, init);
+      out(res.ok ? 'ok ' + JSON.stringify(await res.json()) : 'error ' + res.status);
+    } catch (e) { out('failed'); }
+  }
+  document.querySelector('[data-qa=call-api]').addEventListener('click', () => call('https://api.aion-demo.test/v1/data'));
+  // a port that nothing listens on (the test sets window.refusedUrl; Chrome refuses some low ports as "unsafe")
+  document.querySelector('[data-qa=call-refused]').addEventListener('click', () => call(window.refusedUrl || 'http://127.0.0.1:61999/closed'));
+  document.querySelector('[data-qa=post-json]').addEventListener('click', () => call('https://api.aion-demo.test/v1/save', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Qa': '1' }, body: JSON.stringify({ hello: '세계' }),
+  }));
+</script>
+</body></html>

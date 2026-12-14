@@ -1,0 +1,7 @@
+{
+  "_note": "Viewport presets for run.mjs --viewport. Keys starting with _ are ignored. The kiosk size is a placeholder: edit it when the real design frame size of the kiosk is known.",
+  "kiosk":  { "width": 1920, "height": 3414, "dpr": 1, "mobile": false, "touch": false },
+  "laptop": { "width": 1440, "height": 900,  "dpr": 1, "mobile": false, "touch": false },
+  "phone":  { "width": 390,  "height": 844,  "dpr": 3, "mobile": true,  "touch": true  },
+  "tablet": { "width": 820,  "height": 1180, "dpr": 2, "mobile": false, "touch": true  }
+}

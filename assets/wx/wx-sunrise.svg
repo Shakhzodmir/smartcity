@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="180.79" height="82.9694" viewBox="0 0 180.79 82.9694" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Group 185">
+<g id="SUN">
+<g id="Ellipse 4">
+<use xlink:href="#stroke0_0_27" fill="url(#paint0_linear_0_27)"/>
+<mask id="stroke1_0_27" fill="white">
+<use xlink:href="#stroke0_0_27"/>
+</mask>
+<path d="M19.7453 70.7224C19.7453 51.9656 27.1964 33.9772 40.4594 20.7141C53.7224 7.45113 71.7109 4.89849e-05 90.4677 4.75688e-05C109.224 4.61527e-05 127.213 7.45112 140.476 20.7141C153.739 33.9771 161.19 51.9656 161.19 70.7224H109.08L91.2677 82.0854L74.2256 70.7224H19.7453Z" stroke-width="0.410654" stroke="url(#paint1_linear_0_27)" mask="url(#stroke1_0_27)"/>
+</g>
+</g>
+<path id="Path 40" d="M0.513317 70.7538H73.8937L91.2865 82.3548L109.121 70.7538H180.277" stroke-width="1.02663" stroke-linecap="round" stroke="#4D4D4D"/>
+<path id="Path 41" d="M0.513317 69.3169H73.8937L91.2865 80.9179L109.121 69.3169H180.277" stroke-width="0.410654" stroke-linecap="round" stroke="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_27" x1="90.4677" y1="82.0854" x2="90.4677" y2="4.57764e-05" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFE600"/>
+<stop offset="1" stop-color="#FF7A00"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_27" x1="90.4677" y1="141.445" x2="90.4677" y2="0.000125868" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<path id="stroke0_0_27" d="M19.7453 70.7224C19.7453 51.9656 27.1964 33.9772 40.4594 20.7141C53.7224 7.45113 71.7109 4.57764e-05 90.4676 4.57764e-05C109.224 4.57764e-05 127.213 7.45113 140.476 20.7141C153.739 33.9771 161.19 51.9656 161.19 70.7224H109.08L91.2677 82.0854L74.2256 70.7224H19.7453Z"/>
+</defs>
+</svg>

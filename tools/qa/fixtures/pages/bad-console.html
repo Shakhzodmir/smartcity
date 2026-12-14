@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>QA fixture: console errors</title></head>
+<body>
+<button data-qa="log-assert" style="min-height:44px;min-width:44px">Log an assertion</button>
+<script>
+  console.log('plain log is fine');
+  console.warn('deliberate warning (recorded, never a failure)');
+  console.error('deliberate console.error on load', { code: 42 });
+  document.querySelector('[data-qa=log-assert]').addEventListener('click', () => {
+    console.assert(false, 'deliberate failed assertion');
+  });
+</script>
+</body></html>

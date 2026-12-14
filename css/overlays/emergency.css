@@ -1,0 +1,15 @@
+/*
+ * Emergency info window (Figma 1:33673, Korean MAIN 1:3971): the window is 1159 x 633; the title row ends at y 273, then the four lines
+ * (64 px text, pitch 76.3 px) in a list 907 px wide that starts 96 px from the content edge (the Figma text block is 950 px wide with 96 px
+ * margin on each item). The window grows downwards when a line is opened.
+ */
+.ov-win--emergency {
+  --ov-head-h: 218px;
+  --ov-min-h: 633px;
+}
+.ov-emergency__list {
+  width: calc(100% - 96px); /* 907 px: the longest English line ("Nearest Hospital - City Medical Center") fills 810 px of it */
+  margin: 0 0 0 96px;
+  padding: 0;
+  list-style: none;
+}

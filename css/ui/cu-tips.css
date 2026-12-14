@@ -1,0 +1,41 @@
+/*
+ * cu.tipsCard (Figma "Frame 86" 1:30324): 643 x 409, radius 16, padding 20 / 30 / 30, title Bold 38 / 45, list 570 x 310 centred in the card,
+ * Regular 28 / 33, six square bullets (see .cu-bullet in cu-card.css).
+ */
+.cu-tips {
+  display: flex;
+  flex-direction: column;
+  width: 643px;
+  flex: none;
+  --cu-lh: 33px;
+}
+.cu-tips__main {
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 407px;
+  padding: 19px 29px 29px; /* Figma 20 / 30 / 30 minus the border */
+}
+.cu-tips__title {
+  display: block;
+  font-size: var(--fs-38, 38px);
+  font-weight: 700;
+  line-height: 45px;
+}
+.cu-tips__list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 570px;
+  height: 310px;
+  font-size: 28px;
+  line-height: 33px;
+  text-align: left;
+}
+/* the opened part: more tips in the same style */
+.cu-tips__more {
+  font-size: 28px;
+  line-height: 33px;
+  gap: 4px;
+  padding-left: 10px;
+}

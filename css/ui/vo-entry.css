@@ -1,0 +1,106 @@
+/* Voice area 8/8: the entry button and the phrase chips. */
+
+/* the entry button: an 80 x 80 touch area with a 46 px disc at its top, like the two round buttons above it (css/shell/topbuttons.css) */
+.vo-entry {
+  position: relative;
+  box-sizing: border-box;
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.vo-entry__disc {
+  position: absolute;
+  left: 17px;
+  top: 0;
+  box-sizing: border-box;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--c-line-faint);
+  border-radius: var(--r-round);
+  background-color: var(--c-glass);
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.vo-entry__img {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-round);
+}
+.vo-entry:hover .vo-entry__disc {
+  background-color: #badfff80;
+}
+.vo-entry:focus-visible {
+  outline: none;
+}
+.vo-entry:focus-visible .vo-entry__disc {
+  outline: 4px solid var(--c-focus);
+  outline-offset: 4px;
+}
+.vo-entry.is-open .vo-entry__disc {
+  background-color: #ffffff66;
+  border-color: var(--c-white);
+}
+/* in the stage: directly under the language flag (flag area 161..241, this area 241..321) */
+.vo-entry--stage {
+  position: absolute;
+  left: 1765px;
+  top: 241px;
+  z-index: var(--z-content);
+}
+
+/* the phrase chips: three columns of 459 px with 29 px gaps, like the route cards above */
+.vo-chips {
+  width: 1435px;
+  color: var(--c-white);
+  font-family: var(--f-ui);
+}
+.vo-chips__label {
+  margin: 0 0 14px 6px;
+  font-size: var(--fs-36);
+  font-weight: 400;
+  line-height: 48px;
+  text-shadow: var(--sh-text);
+}
+.vo-chips__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 459px);
+  gap: 20px 29px;
+}
+.vo-chip {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 96px;
+  padding: 10px 28px;
+  border: 1px solid var(--vo-line);
+  border-radius: 48px;
+  background-color: var(--vo-panel);
+  color: var(--c-white);
+  font-family: var(--f-ui);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.vo-chip:hover {
+  background-color: #1b3f56a6;
+}
+.vo-chip:active {
+  transform: scale(0.98);
+}
+.vo-chip:focus-visible {
+  outline: 4px solid var(--c-focus);
+  outline-offset: -8px;   /* inside: the first and last column sit 4 px from the edge of the scrolling screen, an outer ring would be cut off */
+}
+.vo-chip.is-active {
+  border-color: var(--vo-ok);
+}

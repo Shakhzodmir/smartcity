@@ -1,0 +1,147 @@
+/*
+ * tr.noticeBar / tr.fleetPanel (Figma set "Overlay+Border+Shadow+OverlayBlur"): the bar is 1438 x 175 (radius 22, border 2 px #ffffff80, fill #badfff59, no blur,
+ * padding 23 / 36 in Figma = 21 / 34 inside the border); open the item is 429 high and the fleet panel lies at top 194, 235 high (radius 12, border 2 px,
+ * blur 5, padding 13 / 16 in Figma = 11 / 14). Height 175 -> 429 in 0.3 s ease-out.
+ */
+.tr-notice {
+  position: relative;
+  flex: none;
+  width: 1438px;
+  height: 175px;
+  transition: height var(--dur-base) var(--ease-out);
+}
+.tr-notice.is-open { height: 429px; }
+
+.tr-notice__bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 175px;
+  padding: 21px 34px;
+  color: var(--c-white);
+  text-align: left;
+  text-shadow: var(--sh-text);
+}
+.tr-notice__head {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  white-space: pre;
+}
+.tr-notice__icon {
+  display: block;
+  flex: none;
+  width: 70px;
+  margin-right: 42px;
+  font-size: var(--fs-70);
+  line-height: 84px;
+  text-align: center;
+}
+.tr-notice__title {
+  font-size: var(--fs-64);
+  font-weight: 400;
+  line-height: 77px;
+}
+.tr-notice__list {
+  flex: none;
+  width: 665px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-32);
+  font-weight: 400;
+  line-height: 38px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* the bullet of the Figma render is a small rounded square (the bullet glyph of the design font); drawn as a box so that every font shows the same */
+.tr-notice__item::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0 10px 0 2px;
+  border-radius: 2px;
+  background: currentColor;
+  box-shadow: var(--sh-text);
+  vertical-align: 7px;
+}
+
+/* ---- the fleet panel ---- */
+.tr-fleet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
+  width: 1438px;
+  height: 235px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  color: var(--c-white);
+  text-align: left;
+}
+.tr-notice .tr-fleet {
+  position: absolute;
+  left: 0;
+  top: 194px;
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    visibility 0s linear var(--dur-base);
+}
+.tr-notice.is-open .tr-fleet {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    visibility 0s linear 0s;
+}
+.tr-fleet__title {
+  font-size: var(--fs-60, 60px);
+  font-weight: 400;
+  line-height: 72px;
+  white-space: pre;
+  padding-left: 28px;
+}
+.tr-fleet__tiles {
+  display: flex;
+  align-items: stretch;
+  gap: 15px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 113px;
+  padding: 0 13px;
+}
+.tr-fleet__tile {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  border-left: 3px solid var(--tr-fleet-edge);
+  border-radius: 8px;
+  background: var(--tr-gradient-white);
+  font-size: var(--fs-36);
+  line-height: 43px;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tr-fleet__tile--active {
+  --tr-fleet-edge: #ef4444;
+  background: linear-gradient(120.19deg, rgba(195, 227, 255, 0.45) 0%, rgba(186, 223, 255, 0.02) 100%);
+}
+.tr-fleet__tile--distance { --tr-fleet-edge: #10b981; }
+.tr-fleet__tile--fuel { --tr-fleet-edge: #a855f7; }
+.tr-fleet__tile--engine { --tr-fleet-edge: #fbbf24; }
+.tr-fleet__label { font-weight: 400; }
+.tr-fleet__value { font-weight: 700; }

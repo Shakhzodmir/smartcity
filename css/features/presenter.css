@@ -1,0 +1,95 @@
+/*
+ * The presenter panel (pr-): outside the stage, in real px (the stage rule "plain Figma px" does not apply here).
+ * Hidden with ?kiosk=1 (the panel is not built) and on narrow windows (the phone view shows only the kiosk).
+ */
+.pr {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  width: var(--pr-w);
+  padding: 16px;
+  overflow-y: auto;
+  background: #0b1626;
+  border-left: 1px solid #ffffff1f;
+  color: #dbe6f3;
+  font-family: var(--f-panel);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* the stage gets the area left of the panel */
+body.pr-on .app-viewport {
+  right: var(--pr-w);
+}
+
+.pr__head {
+  margin-bottom: 16px;
+}
+.pr__title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+.pr__note {
+  margin: 0;
+  font-size: 12px;
+  color: #93a6bd;
+}
+
+.pr-group {
+  margin: 0 0 16px;
+}
+.pr-group__title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #93a6bd;
+}
+.pr-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pr-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 14px;
+  border: 1px solid #ffffff33;
+  border-radius: 8px;
+  background: #15263b;
+  color: #dbe6f3;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
+.pr-btn:hover {
+  background: #1d3550;
+}
+.pr-btn[aria-pressed="true"] {
+  border-color: #6fb7ff;
+  background: #1c4a7c;
+  color: #fff;
+}
+.pr-btn--danger {
+  border-color: #ff8a8a66;
+}
+.pr-btn:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+/* narrow windows (phones): no panel, the stage uses the whole window */
+@media (max-width: 899px) {
+  .pr {
+    display: none;
+  }
+  body.pr-on .app-viewport {
+    right: 0;
+  }
+}

@@ -1,0 +1,42 @@
+/*
+ * Where the three windows sit on the stage, and what is behind them (Figma MAIN modal frames, measured on the Korean renders):
+ * left edge x = 415 in all three (not centred: the centre is x 994), top y: search 320, emergency 240, settings 260.
+ * The windows grow downwards when they have more to show than the design (search results, call details, the extra settings).
+ *
+ * Behind a window the Figma screen is blurred strongly (about 40 px) and not dimmed, and the rail and the two round buttons stay sharp on top;
+ * the rail still switches windows. The core's backdrop is dimmed and lighter-blurred (PROPOSAL tokens); for these three windows it follows the design.
+ * #stage gets data-ov="<id>" while one of them is open (js/ui/ov-window.js). With the effects quality low or off the blur is dropped, as everywhere.
+ */
+.ui-overlay__layer > .ui-window.ov-win {
+  position: absolute;
+  left: 415px;
+  top: var(--ov-top, 320px);
+}
+.ov-win--search {
+  --ov-top: 320px;
+  --ov-min-h: 365px;
+}
+.ov-win--emergency {
+  --ov-top: 240px;
+  --ov-min-h: 633px;
+}
+.ov-win--settings {
+  --ov-top: 260px;
+  --ov-min-h: 664px;
+}
+
+#stage[data-ov] .ui-overlay__backdrop {
+  background: #04122e0d;
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+}
+#stage[data-ov][data-fx="low"] .ui-overlay__backdrop,
+#stage[data-ov][data-fx="off"] .ui-overlay__backdrop {
+  background: #04122e66;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+#stage[data-ov] .sh-rail,
+#stage[data-ov] .sh-topbtn {
+  z-index: calc(var(--z-overlay) + 1);
+}

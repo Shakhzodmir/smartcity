@@ -1,0 +1,33 @@
+<svg width="850" height="515" viewBox="139 306 850 515" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="RAIN CLOUD">
+<foreignObject x="168" y="371" width="750.001" height="415"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(7px);clip-path:url(#bgblur_0_1_11364_clip_path);height:100%;width:100%"></div></foreignObject><g id="Union" filter="url(#filter0_d_1_11364)" data-figma-bg-blur-radius="14">
+<use xlink:href="#stroke0_1_11364" fill="url(#paint0_linear_1_11364)" shape-rendering="crispEdges"/>
+<mask id="stroke1_1_11364" fill="white">
+<use xlink:href="#stroke0_1_11364"/>
+</mask>
+<path d="M626.825 406C575.694 406 530.833 431.091 505.552 468.82C489.945 459.816 471.558 454.62 451.872 454.62C403.066 454.62 362.239 486.555 351.986 529.294H345.902V529.67C344.399 529.609 342.888 529.576 341.369 529.576C284.833 529.576 239 572.428 239 625.288C239 678.148 284.833 721 341.369 721C343.943 721 346.494 720.91 349.021 720.735H777.083L776.918 720.571C780.116 720.853 783.356 720.999 786.633 720.999C843.169 720.999 889.001 678.147 889.001 625.287C889.001 572.427 843.169 529.576 786.633 529.576C780.803 529.576 775.088 530.032 769.524 530.907C764.679 461.165 702.643 406 626.825 406Z" stroke-width="4" stroke-linejoin="round" stroke="url(#paint1_linear_1_11364)" shape-rendering="crispEdges" mask="url(#stroke1_1_11364)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_1_11364" x="168" y="371" width="750.001" height="415" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="-21" dy="15"/>
+<feGaussianBlur stdDeviation="25"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.745098 0 0 0 0 0.870588 0 0 0 0 0.890196 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_11364"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_11364" result="shape"/>
+</filter>
+<clipPath id="bgblur_0_1_11364_clip_path" transform="translate(-168 -371)"><path d="M626.825 406C575.694 406 530.833 431.091 505.552 468.82C489.945 459.816 471.558 454.62 451.872 454.62C403.066 454.62 362.239 486.555 351.986 529.294H345.902V529.67C344.399 529.609 342.888 529.576 341.369 529.576C284.833 529.576 239 572.428 239 625.288C239 678.148 284.833 721 341.369 721C343.943 721 346.494 720.91 349.021 720.735H777.083L776.918 720.571C780.116 720.853 783.356 720.999 786.633 720.999C843.169 720.999 889.001 678.147 889.001 625.287C889.001 572.427 843.169 529.576 786.633 529.576C780.803 529.576 775.088 530.032 769.524 530.907C764.679 461.165 702.643 406 626.825 406Z"/>
+</clipPath><linearGradient id="paint0_linear_1_11364" x1="590.644" y1="247.723" x2="590.644" y2="770.799" gradientUnits="userSpaceOnUse">
+<stop stop-color="#76D0DD"/>
+<stop offset="1" stop-color="white" stop-opacity="0.51"/>
+</linearGradient>
+<linearGradient id="paint1_linear_1_11364" x1="590.645" y1="362.354" x2="590.645" y2="720.717" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<path id="stroke0_1_11364" d="M626.825 406C575.694 406 530.833 431.091 505.552 468.82C489.945 459.816 471.558 454.62 451.872 454.62C403.066 454.62 362.239 486.555 351.986 529.294H345.902V529.67C344.399 529.609 342.888 529.576 341.369 529.576C284.833 529.576 239 572.428 239 625.288C239 678.148 284.833 721 341.369 721C343.943 721 346.494 720.91 349.021 720.735H777.083L776.918 720.571C780.116 720.853 783.356 720.999 786.633 720.999C843.169 720.999 889.001 678.147 889.001 625.287C889.001 572.427 843.169 529.576 786.633 529.576C780.803 529.576 775.088 530.032 769.524 530.907C764.679 461.165 702.643 406 626.825 406Z"/>
+</defs>
+</svg>

@@ -1,0 +1,148 @@
+/*
+ * tr.metroTimeline: the timeline of a metro card (Figma "Component 14" / "13" / "15": 1410.346 x 133.136). Numbers are px of that box, converted from the
+ * insets of the Figma layers. data-step 0..4 selects the train position (--x) and the length of the travelled line (--w); the moving parts have a
+ * transition of --tr-move (1.4 / 1.6 / 1.8 s ease-out, the way back 0.8 s). The step values of lines 2 and 3 were not read from Figma (assumed equal to
+ * line 1, except the first position of the train, which Figma gives as 18.1 / 21.0 px).
+ */
+.tr-tl {
+  --x: 36px;
+  --w: 19.84px;
+  --tr-move: 1400ms;
+  position: relative;
+  flex: none;
+  width: 1410.346px;
+  height: 133.136px;
+  color: var(--c-white);
+  font-size: var(--fs-24);
+}
+.tr-tl[data-step="1"] { --x: 340px; --w: 327px; }
+.tr-tl[data-step="2"] { --x: 659.1px; --w: 641px; }
+.tr-tl[data-step="3"] { --x: 984px; --w: 963px; }
+.tr-tl[data-step="4"] { --x: 1304px; --w: 1283px; }
+.tr-tl--2[data-step="0"] { --x: 18.1px; }
+.tr-tl--3[data-step="0"] { --x: 21px; }
+
+.tr-tl__track {
+  position: absolute;
+  left: 64.17px;
+  top: 20px;
+  width: 1275.4px;
+  height: 10px;
+  border-radius: 5px;
+  background: #fff;
+}
+.tr-tl__done {
+  position: absolute;
+  left: 64.1px;
+  top: 20px;
+  width: var(--w);
+  height: 10px;
+  border-radius: 5px;
+  background: var(--tr-line);
+  transition: width var(--tr-move) var(--ease-out);
+}
+
+.tr-tl__discs {
+  position: absolute;
+  left: 36.53px;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 1337.28px;
+}
+.tr-tl__disc {
+  flex: none;
+  width: 50px;
+  height: 50px;
+  box-sizing: border-box;
+  border: 8px solid #badfff;
+  border-radius: 50%;
+  background: #fff;
+  transition: background-color var(--tr-move) var(--ease-out), border-color var(--tr-move) var(--ease-out);
+}
+.tr-tl__disc.is-seen {
+  border-color: var(--tr-line);
+  background: var(--tr-line);
+}
+/* the first station glows while the train stands on it (the "current" disc of the Figma Default variant) */
+.tr-tl[data-step="0"] .tr-tl__disc[data-i="0"] { box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.25); }
+
+/* the train: plate 85.2 x 41 (border 2.621 px), three bars and a window; offsets are measured from the plate's outer edge in Figma, minus the border here */
+.tr-tl__train {
+  position: absolute;
+  left: var(--x);
+  top: 6.1px;
+  width: 85.2px;
+  height: 41px;
+  box-sizing: border-box;
+  border: 2.621px solid var(--tr-plate-edge);
+  border-radius: 13.103px;
+  background: var(--tr-plate);
+  transition: left var(--tr-move) var(--ease-out);
+}
+.tr-tl--2 .tr-tl__train { top: 6px; }
+.tr-tl--3 .tr-tl__train { top: 4px; }
+.tr-tl__bars {
+  position: absolute;
+  left: 22.78px;
+  top: 0.38px;
+  display: flex;
+  justify-content: space-between;
+  width: 34.3px;
+  height: 35px;
+}
+.tr-tl__bars > i {
+  display: block;
+  width: 6px;
+  height: 35px;
+  background: #d9d9d9;
+}
+.tr-tl__win {
+  position: absolute;
+  left: 17.68px;
+  top: 9.18px;
+  width: 43.4px;
+  height: 3.93px;
+  border-radius: 26.207px;
+  background: #fffbfb80;
+}
+
+/* the station chips: name chip (37 high, at least 128.3 wide) over the time chip (28 high, at least 85.2 wide); the first and the last are anchored to the
+   edges of the box (as the Figma insets are), the others to the centre of their disc */
+.tr-tl__name,
+.tr-tl__time {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 22.35px;
+  border: 1px solid #ffffff80;
+  border-radius: 14.9px;
+  background: var(--c-glass);
+  font-size: var(--fs-24);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition: background-color var(--tr-move) var(--ease-out), border-color var(--tr-move) var(--ease-out);
+}
+.tr-tl__name { height: 37px; min-width: 128.34px; }
+.tr-tl__time { height: 28px; min-width: 85.2px; padding: 0 10px; }
+.tr-tl__name.is-on,
+.tr-tl__time.is-on {
+  border: 1.49px solid #fff;
+  background: var(--tr-line);
+  font-weight: 700;
+}
+.tr-tl__name[data-i="0"] { left: 0; top: 68.14px; transform: none; }
+.tr-tl__name[data-i="1"] { left: 27.295%; top: 68.14px; }
+.tr-tl__name[data-i="2"] { left: 49.96%; top: 68.14px; }
+.tr-tl__name[data-i="3"] { left: 72.705%; top: 70.14px; }
+.tr-tl__name[data-i="4"] { left: auto; right: 0; top: 70.14px; transform: none; }
+.tr-tl__time[data-i="0"] { left: 4.59%; top: 102.14px; }
+.tr-tl__time[data-i="1"] { left: 27.33%; top: 103.14px; }
+.tr-tl__time[data-i="2"] { left: 50%; top: 103.14px; }
+.tr-tl__time[data-i="3"] { left: 72.745%; top: 105.14px; }
+.tr-tl__time[data-i="4"] { left: 95.49%; top: 105.14px; }

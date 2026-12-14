@@ -1,0 +1,143 @@
+/**
+ * UI Kit 6/12: the texts of the kit page itself (the page shell, the overview and the component sections), Korean and English side by side.
+ * Each row is [key, ko, en], so a key can never exist in one language only. The other kit files bring their own rows (kit-i18n-*.js).
+ * The component titles, notes and example labels are NOT here: they belong to the components (kit metadata) and are shown as they are.
+ */
+(function (A) {
+  'use strict';
+
+  var ROWS = [
+    // page shell
+    ['kit.brand.label', 'AION UI 키트 개요로 이동', 'AION UI Kit, go to the overview'],
+    ['kit.brand.sub', 'UI 키트', 'UI Kit'],
+    ['kit.skip', '본문으로 건너뛰기', 'Skip to content'],
+    ['kit.nav.menu', '메뉴', 'Menu'],
+    ['kit.nav.toggle', '섹션 메뉴 열기 또는 닫기', 'Open or close the section menu'],
+    ['kit.nav.label', 'UI 키트 섹션', 'UI Kit sections'],
+    ['kit.main.label', 'UI 키트 본문', 'UI Kit content'],
+    ['kit.settings', '설정', 'Settings'],
+    ['kit.ctl.lang', '언어', 'Language'],
+    ['kit.ctl.day', '낮·밤', 'Day / night'],
+    ['kit.ctl.wx', '날씨', 'Weather'],
+    ['kit.ctl.text', '글자 크기', 'Text size'],
+    ['kit.ctl.proposal', '데모에서 추가한 것만', 'Added in demo only'],
+    ['kit.ctl.reduced', '움직임 줄이기', 'Reduce motion'],
+    ['kit.day.day', '낮', 'Day'],
+    ['kit.day.night', '밤', 'Night'],
+    ['kit.wx.clear', '맑음', 'Clear'],
+    ['kit.wx.snow', '눈', 'Snow'],
+    ['kit.wx.overcast', '흐림', 'Overcast'],
+    ['kit.wx.rain', '비', 'Rain'],
+    ['kit.wx.storm', '뇌우', 'Storm'],
+    ['kit.search.placeholder', '컴포넌트 검색 ( / )', 'Search components ( / )'],
+    ['kit.search.label', '컴포넌트 검색', 'Search components'],
+    ['kit.search.clear', '검색어 지우기', 'Clear search'],
+    ['kit.status.all', '컴포넌트 {total}개', '{total} components'],
+    ['kit.status.filtered', '{total}개 중 {shown}개 표시', 'Showing {shown} of {total} components'],
+    ['kit.empty', '조건에 맞는 컴포넌트가 없습니다.', 'No component matches.'],
+    ['kit.empty.reset', '필터 지우기', 'Clear filters'],
+    ['kit.ready', 'UI 키트를 불러왔습니다', 'UI Kit loaded'],
+
+    // navigation groups
+    ['kit.sec.overview', '개요', 'Overview'],
+    ['kit.sec.components', '컴포넌트', 'Components'],
+    ['kit.nav.foundations', '기초', 'Foundations'],
+    ['kit.nav.icons', '아이콘', 'Icons'],
+    ['kit.nav.components', '컴포넌트', 'Components'],
+    ['kit.nav.patterns', '패턴', 'Patterns'],
+    ['kit.nav.behaviour', '동작', 'Behaviour'],
+    ['kit.nav.brand', '브랜드', 'Brand'],
+    ['kit.nav.accessibility', '접근성', 'Accessibility'],
+
+    // overview
+    ['kit.overview.intro', 'AION 스마트 버스 정류장 데모의 디자인 시스템 참조 페이지입니다. 모든 견본은 데모가 쓰는 바로 그 코드(AION.ui.build)로 그려집니다.',
+      'The reference page of the design system of the AION Smart Bus Stop demo. Every specimen is drawn by the same code the demo uses (AION.ui.build).'],
+    ['kit.overview.stats', '숫자로 보기', 'In numbers'],
+    ['kit.overview.health', '상태', 'Health'],
+    ['kit.overview.how', '사용 방법', 'How to use this page'],
+    ['kit.how.1', '위쪽 막대에서 언어, 낮·밤, 날씨, 글자 크기를 바꾸면 모든 견본이 실제 저장소(store)를 거쳐 다시 그려집니다.',
+      'The bar at the top changes language, day or night, weather and text size through the real store, and every specimen is drawn again.'],
+    ['kit.how.2', '검색 상자(단축키 /)는 컴포넌트를 거르고, "데모에서 추가한 것만"은 Figma에 없고 데모에서 새로 만든 것만 남깁니다.',
+      'The search box (shortcut /) filters components; "Added in demo only" keeps what is not in Figma and was made for the demo.'],
+    ['kit.how.3', '컴포넌트마다 배경(하늘)과 배율(맞춤, 100%, 50%)을 고를 수 있고, 사용 코드와 data-qa 이름을 복사할 수 있습니다.',
+      'Each component has its own backdrop and scale (fit, 100%, 50%), a usage snippet and data-qa names you can copy.'],
+    ['kit.how.4', '주소 뒤에 #ui.pill 처럼 붙이면 그 컴포넌트로 바로 이동합니다. ?q=검색어 와 ?proposal=1 도 쓸 수 있습니다.',
+      'Add #ui.pill to the address to jump to a component; ?q=text and ?proposal=1 work too.'],
+    ['kit.stat.components', '컴포넌트', 'Components'],
+    ['kit.stat.examples', '예시', 'Examples'],
+    ['kit.stat.states', '상태', 'States'],
+    ['kit.stat.proposals', '데모에서 추가', 'Added in demo'],
+    ['kit.stat.tokens', '토큰', 'Tokens'],
+    ['kit.stat.assets', '자산 파일', 'Asset files'],
+    ['kit.health.ok', '정상', 'OK'],
+    ['kit.health.bad', '오류', 'Errors'],
+    ['kit.health.specimens', '견본 {n}개가 모두 오류 없이 그려졌습니다.', 'All {n} specimens were built without errors.'],
+    ['kit.health.failed', '견본을 만들지 못한 컴포넌트 {n}개: {names}', '{n} components could not build a specimen: {names}'],
+    ['kit.health.fresh', '최신', 'Up to date'],
+    ['kit.health.fresh.text', '목록(manifest)이 css/tokens.css와 일치합니다.', 'The manifest matches css/tokens.css.'],
+    ['kit.health.stale', '갱신 필요', 'Stale'],
+    ['kit.health.stale.text', 'css/tokens.css와 목록(manifest)이 다른 토큰 {n}개 ({names}). 다음 명령으로 갱신하세요:',
+      '{n} tokens differ between css/tokens.css and the manifest ({names}). Refresh it with:'],
+
+    // components
+    ['kit.components.intro', '등록된 모든 컴포넌트가 자동으로 나타납니다(AION.ui.list()). 새 컴포넌트는 이 페이지를 고치지 않아도 여기에 추가됩니다.',
+      'Every registered component appears here automatically (AION.ui.list()). A new component joins without any change to this page.'],
+    ['kit.group.count', '{n}개', '{n} components'],
+    ['kit.proposal', '데모에서 추가', 'Added in demo'],
+    ['kit.proposal.hint', 'Figma 시안에는 없고 데모에서 새로 만든 것', 'Not in the Figma design: added by the demo'],
+    ['kit.comp.count', '예시 {examples}개 · 상태 {states}개', '{examples} examples · {states} states'],
+    ['kit.comp.nokit', '키트 정보 없음', 'No kit info'],
+    ['kit.comp.backdrop', '배경', 'Backdrop'],
+    ['kit.backdrop.page', '페이지 하늘', 'Page sky'],
+    ['kit.backdrop.clear', '맑은 하늘', 'Clear sky'],
+    ['kit.backdrop.snow', '눈 하늘', 'Snow sky'],
+    ['kit.backdrop.overcast', '흐린 하늘', 'Overcast sky'],
+    ['kit.backdrop.dark', '어두운 단색', 'Dark plain'],
+    ['kit.backdrop.light', '밝은 단색', 'Light plain'],
+    ['kit.comp.scale', '배율', 'Scale'],
+    ['kit.scale.fit', '맞춤', 'Fit'],
+    ['kit.comp.examples', '예시', 'Examples'],
+    ['kit.comp.states', '상태', 'States'],
+    ['kit.comp.noExamples', '이 컴포넌트에는 아직 키트 예시가 없습니다.', 'This component has no kit examples yet.'],
+    ['kit.comp.forced', 'hover, focus, pressed 같은 상태는 컴포넌트가 가진 is-* 클래스로 강제로 보여 줍니다. 컴포넌트 코드는 바꾸지 않습니다.',
+      'Hover, focus and pressed are forced with the is-* classes of the component. No component code is changed.'],
+    ['kit.kind.state', '상태', 'state'],
+    ['kit.spec.failed', '이 견본을 만들지 못했습니다. 자세한 내용은 __AION.errors 에 있습니다.', 'This specimen could not be built. See __AION.errors for details.'],
+    ['kit.comp.props', '속성 (Props)', 'Props'],
+    ['kit.comp.props.note', '등록부에는 속성 정의가 없어서, 예시와 작성자 메모에서 읽은 내용입니다.', 'The registry has no prop schema, so this is read from the examples and the notes of the author.'],
+    ['kit.comp.props.declared', '컴포넌트가 직접 선언한 속성입니다.', 'Props declared by the component.'],
+    ['kit.props.name', '이름', 'Name'],
+    ['kit.props.type', '타입', 'Type'],
+    ['kit.props.values', '예시 값', 'Example values'],
+    ['kit.props.used', '사용', 'Used in'],
+    ['kit.props.about', '설명', 'About'],
+    ['kit.props.common', '공통', 'common'],
+    ['kit.props.none', '예시에 쓰인 속성이 없습니다.', 'No props are used in the examples.'],
+    ['kit.comp.file', '소스 파일', 'Source file'],
+    ['kit.comp.nosource', '목록(manifest)에 이 컴포넌트의 소스 정보가 없습니다. node tools/build-kit-manifest.mjs 를 실행하세요.',
+      'The manifest has no source entry for this component: run node tools/build-kit-manifest.mjs.'],
+    ['kit.comp.usage', '사용 코드', 'Usage'],
+    ['kit.comp.usage.note', '첫 번째 예시를 그리는 코드입니다. 각 견본 옆의 복사 버튼은 그 견본의 코드를 복사합니다.',
+      'The code that builds the first example. The copy button next to each specimen copies its own code.'],
+    ['kit.comp.qa', 'data-qa 이름', 'data-qa names'],
+    ['kit.comp.qa.none', '견본에 data-qa가 있는 요소가 없습니다.', 'No element of the specimens has a data-qa.'],
+
+    // copy and grades
+    ['kit.copy', '복사', 'Copy'],
+    ['kit.copy.done', '복사됨', 'Copied'],
+    ['kit.copy.blocked', '복사 막힘', 'Blocked'],
+    ['kit.copy.toast', '복사했습니다: {text}', 'Copied: {text}'],
+    ['kit.copy.toast.blocked', '브라우저가 복사를 막았습니다. 선택된 글자를 Ctrl+C로 복사하세요.', 'The browser blocked copying. Press Ctrl+C to copy the selected text.'],
+    ['kit.copy.name', '이름 {name} 복사', 'Copy the name {name}'],
+    ['kit.copy.usage', '{label} 사용 코드 복사', 'Copy usage code: {label}'],
+    ['kit.copy.file', '파일 경로 {file} 복사', 'Copy the file path {file}'],
+    ['kit.grade.fail', '미달', 'Fail'],
+    ['kit.grade.large', '큰 글자만', 'Large only']
+  ];
+
+  var ko = {};
+  var en = {};
+  ROWS.forEach(function (r) { ko[r[0]] = r[1]; en[r[0]] = r[2]; });
+  A.i18n.add({ ko: ko, en: en });
+  (A.kit = A.kit || {}).i18nRows = (A.kit.i18nRows || []).concat(ROWS);
+})(window.AION);

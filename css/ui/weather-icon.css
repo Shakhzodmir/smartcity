@@ -1,0 +1,57 @@
+/*
+ * ui.weatherIcon: layers placed in percent of a square box (--ui-wxicon-size). Numbers come from the header icon of the Figma frame
+ * (111.04 x 65.59 group: sun at x 17, cloud 83 x 40 at (27.98, 25.34), cloud 54 x 28 at (0, 32.62); the sun svg is 196.25 px wide with its
+ * disc in the middle, as the Figma wrapper insets show). Percent = px / 111.04, the group centred vertically in the square.
+ * The kinds of the ICONS page (overcast, fog, drizzle, rain, snow, storm) carry their own box per layer (js/ui/weather-icon.js, role "fit"): the same
+ * scale as the header art (box edge = 869 sheet px), the ink of the composition centred in the box.
+ */
+.ui-wxicon {
+  --ui-wxicon-size: 64px;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--ui-wxicon-size);
+  height: var(--ui-wxicon-size);
+}
+.ui-wxicon__layer {
+  position: absolute;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* a layer with its own box (kinds of the ICONS page): percent of the icon box, set per layer through custom properties */
+.ui-wxicon__fit {
+  left: var(--wx-l);
+  top: var(--wx-t);
+  width: var(--wx-w);
+  height: var(--wx-h);
+}
+
+/* partly: sun behind two clouds */
+.ui-wxicon--partly .ui-wxicon__sun { left: -50.81%; top: -45.60%; width: 176.74%; height: 176.74%; }
+.ui-wxicon--partly .ui-wxicon__cloud-a { left: 25.20%; top: 43.29%; width: 74.80%; height: 36.25%; }
+.ui-wxicon--partly .ui-wxicon__cloud-b { left: 0; top: 49.84%; width: 48.33%; height: 25.32%; }
+
+/* clear: the sun (or moon) alone, bigger, in the middle of the box */
+.ui-wxicon--clear .ui-wxicon__sun { left: -62.5%; top: -63.3%; width: 225%; height: 225%; }
+
+/* cloudy: the same two clouds, centred vertically */
+.ui-wxicon--cloudy .ui-wxicon__cloud-a { left: 25.20%; top: 31.88%; width: 74.80%; height: 36.25%; }
+.ui-wxicon--cloudy .ui-wxicon__cloud-b { left: 0; top: 38.43%; width: 48.33%; height: 25.32%; }
+
+/* the glass under a cloud that covers the sun or moon (Figma background blur of the cloud): see GLASS in js/ui/weather-icon.js */
+.ui-wxicon__glass {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  clip-path: var(--wx-shape);
+  -webkit-backdrop-filter: blur(calc(var(--ui-wxicon-size) * var(--wx-blur)));
+  backdrop-filter: blur(calc(var(--ui-wxicon-size) * var(--wx-blur)));
+}
+#stage[data-fx="low"] .ui-wxicon__glass,
+#stage[data-fx="off"] .ui-wxicon__glass {
+  display: none;
+}

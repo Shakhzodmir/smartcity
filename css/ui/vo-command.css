@@ -1,0 +1,91 @@
+/* Voice area 4/8: vo.commandPanel (Figma 1:5158, 1435 x 192). Offsets are panel pixels (the 1 px border is outside absolute positions). */
+.vo-cmd {
+  height: 192px;
+  overflow: hidden;
+}
+.vo-cmd .vo-mic {
+  position: absolute;
+  left: 37px;   /* Figma: the circle starts 38 px from the panel edge */
+  top: 33px;
+}
+.vo-cmd__text {
+  position: absolute;
+  left: 236px;
+  top: 0;
+  width: 470px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-shadow: var(--sh-text-tab);
+}
+.vo-cmd__label {
+  font-size: var(--fs-45);
+  font-weight: 400;
+  line-height: 53px;
+  white-space: nowrap;
+}
+.vo-cmd__phrase {
+  font-size: var(--fs-45);
+  font-weight: 700;
+  line-height: 53px;
+  max-height: 106px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.vo-cmd__phrase.is-long {
+  font-size: 38px;
+  line-height: 44px;
+}
+.vo-cmd__phrase[data-mode="interim"] {
+  color: var(--vo-past);
+}
+.vo-cmd__phrase[data-mode="empty"] {
+  font-weight: 400;
+  color: var(--vo-dim);
+}
+/* the text field: PROPOSAL, 80 px high (touch target), glass like the other controls */
+.vo-cmd__form {
+  position: absolute;
+  left: 728px;
+  right: 22px;
+  top: 55px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vo-cmd__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 80px;
+  margin: 0;
+  padding: 0 34px;
+  border: 1px solid var(--c-line-faint);
+  border-radius: 40px;
+  background-color: #ffffff1f;
+  color: var(--c-white);
+  font-family: var(--f-ui);
+  font-size: var(--fs-32);
+  font-weight: 400;
+  line-height: 1.2;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.vo-cmd__input::placeholder {
+  color: #ffffffa6;
+  opacity: 1;
+}
+.vo-cmd__input:hover {
+  background-color: #ffffff2e;
+}
+.vo-cmd__input:focus-visible {
+  outline: 4px solid var(--c-focus);
+  outline-offset: 2px;
+}
+/* css/ui/vo-base.css (loaded after this file) makes .vo-roundbtn absolute: the send button is an ordinary item of the row */
+.vo-cmd .vo-cmd__send {
+  position: relative;
+  flex: none;
+}

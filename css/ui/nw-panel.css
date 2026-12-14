@@ -1,0 +1,116 @@
+/*
+ * nw.panel: the glass panels of the news tab (ui.glass: fill #badfff33, border 2 px, radius 14, blur 5; here the shadow and the layout).
+ * Figma: every panel is a flex column with justify-between; the paddings below are the Figma ones minus the 2 px border.
+ */
+.nw-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  box-shadow: var(--sh-round); /* 0 8px 32px #00000033 */
+}
+.nw-panel__title {
+  margin: 0;
+  font-size: var(--fs-40);
+  font-weight: 700;
+  line-height: 48px;
+  text-align: center;
+  white-space: nowrap;
+}
+.nw-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  align-self: stretch;
+}
+.nw-panel__aside {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 5px;
+}
+
+/* ---- the breaking-news panel: 1065 x 1825 with four cards; title "속보" Bold 48 at (40, 35); the cards are 32.5 px apart ---- */
+.nw-panel--breaking {
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 32.5px;
+  width: 1065px;
+  padding: 33px 38px;
+}
+.nw-panel--breaking .nw-panel__head {
+  width: var(--nw-card-w);
+  height: 57px;
+}
+.nw-panel--breaking .nw-panel__title {
+  font-size: 48px;
+  line-height: 57px;
+  text-align: left;
+}
+.nw-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 32.5px;
+}
+
+/* ---- the right column "Frame 60": 326 wide, four panels with justify-between ---- */
+.nw-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  width: 326px;
+  flex: none;
+}
+.nw-panel--schedule {
+  height: 235px;
+  padding: 13px 0;
+}
+.nw-panel--notice {
+  height: 489px;
+  padding: 13px 0;
+}
+.nw-panel--fx,
+.nw-panel--stock {
+  height: 520px;
+  padding: 19px 0;
+}
+.nw-panel--fx .nw-panel__title,
+.nw-panel--stock .nw-panel__title {
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 57px;
+}
+
+/* ---- the history panel: 1436 x 664, its own vertical scroller (the inner card is taller than the panel); no blur and no shadow in Figma ---- */
+.nw-panel--history {
+  display: block;
+  width: 1436px;
+  height: 664px;
+  padding: 33px 53px;
+  box-shadow: none;
+  overflow-x: clip;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  text-align: left;
+}
+.nw-panel--history::-webkit-scrollbar {
+  display: none;
+}
+.nw-panel--history:focus-visible {
+  outline-offset: -8px;
+}
+
+/* the UI Kit page shows the panels without the tab around them */
+.nw-panel--kit {
+  height: auto;
+  min-height: 120px;
+  justify-content: flex-start;
+  gap: 10px;
+}
+.nw-panel--kit.nw-panel--small { width: 326px; }
+.nw-panel--kit.nw-panel--market { width: 326px; }
+.nw-panel--kit.nw-panel--breaking { width: 600px; }

@@ -1,0 +1,83 @@
+/*
+ * ge.indicator: the "gesture mode is on" pill (PROPOSAL, not in Figma). Bottom left of the stage, above the content, below the toasts.
+ * The two round buttons are 80 x 80 px touch targets.
+ */
+.ge-indicator {
+  position: absolute;
+  left: 24px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 96px;
+  padding: 0 8px 0 28px;
+  border: 2px solid var(--c-line);
+  border-radius: var(--r-round);
+  background-color: var(--c-glass);
+  -webkit-backdrop-filter: blur(var(--blur-5));
+  backdrop-filter: blur(var(--blur-5));
+  box-shadow: var(--sh-round);
+  color: var(--c-white);
+  text-shadow: var(--sh-text);
+  pointer-events: auto;
+}
+#stage[data-fx="low"] .ge-indicator,
+#stage[data-fx="off"] .ge-indicator {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: #3f7fbfcc;
+}
+.ge-indicator--static {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  display: inline-flex;
+}
+
+.ge-indicator__glyph {
+  font-size: 56px;
+  line-height: 1;
+}
+.ge-indicator__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 190px;
+  line-height: 1.1;
+}
+.ge-indicator__title {
+  font-size: var(--fs-30);
+  font-weight: 700;
+}
+.ge-indicator__mode {
+  font-size: var(--fs-36);
+  font-weight: 700;
+  color: var(--c-focus);
+}
+.ge-indicator[data-mode="pointer"] .ge-indicator__mode--camera,
+.ge-indicator[data-mode="camera"] .ge-indicator__mode--pointer {
+  display: none;
+}
+
+.ge-indicator__btn {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border: 2px solid var(--c-line-mid);
+  border-radius: var(--r-round);
+  background-color: var(--c-glass-soft);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.ge-indicator__btn:hover {
+  background-color: #badfff80;
+}
+.ge-indicator__btn:active {
+  background-color: #badfffa6;
+}
+.ge-indicator__btn-glyph {
+  font-size: var(--fs-50);
+  font-weight: 700;
+  line-height: 1;
+}

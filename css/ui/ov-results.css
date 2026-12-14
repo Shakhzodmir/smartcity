@@ -1,0 +1,141 @@
+/*
+ * ov.result, ov.group, ov.empty: the result list of the search window (PROPOSAL, not in Figma). Same glass language as the cards:
+ * fill #badfff33, border 1 px #ffffff80, the white text of the window. A row is 1003 px wide like the field above it.
+ */
+.ov-group + .ov-group {
+  margin-top: 26px;
+}
+.ov-group__title {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 10px 6px;
+  font-size: calc(40px * var(--text-scale, 1));
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffffd9;
+}
+.ov-group__count {
+  font-size: calc(30px * var(--text-scale, 1));
+  font-weight: 400;
+  color: #ffffff99;
+}
+.ov-group__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ov-result {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+  min-height: calc(96px * var(--text-scale, 1));
+  padding: 12px 26px 12px 22px;
+  border: 1px solid #ffffff80;
+  border-radius: 22px;
+  background-color: #badfff33;
+  color: var(--c-white);
+  text-align: left;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.ov-result:hover,
+.ov-result.is-hover {
+  background-color: #badfff59;
+}
+.ov-result.is-active,
+.ov-result[aria-selected="true"] {
+  border-color: #fff;
+  background-color: #badfff73;
+}
+.ov-result.is-focus {
+  outline: 4px solid var(--c-focus);
+  outline-offset: 4px;
+}
+.ov-result.is-pressed {
+  background-color: #badfff80;
+}
+.ov-result__icon {
+  flex: none;
+  width: 58px;
+  font-size: calc(48px * var(--text-scale, 1));
+  line-height: 1;
+  text-align: center;
+}
+.ov-result__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ov-result__title {
+  overflow: hidden;
+  font-size: calc(40px * var(--text-scale, 1));
+  font-weight: 700;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ov-result__text {
+  overflow: hidden;
+  font-size: calc(30px * var(--text-scale, 1));
+  line-height: 1.2;
+  color: #ffffffd9;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ov-result__kind {
+  flex: none;
+  padding: 3px 16px 4px;
+  border: 1px solid #ffffff80;
+  border-radius: 16px;
+  background-color: #badfff33;
+  font-size: calc(28px * var(--text-scale, 1));
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.ov-result__hit {
+  padding: 0 3px;
+  border-radius: 6px;
+  background-color: #ffe06659;
+  color: inherit;
+}
+
+.ov-empty {
+  padding: 34px 28px 30px;
+  border: 1px solid #ffffff80;
+  border-radius: 22px;
+  background-color: #badfff33;
+  text-align: center;
+}
+.ov-empty__title {
+  font-size: calc(44px * var(--text-scale, 1));
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.ov-empty__hint {
+  margin-top: 8px;
+  font-size: calc(32px * var(--text-scale, 1));
+  color: #ffffffd9;
+}
+.ov-empty__chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+.ov-empty__chip {
+  min-height: 64px;
+  padding: 8px 26px 10px;
+  border-radius: 20px;
+  font-size: calc(34px * var(--text-scale, 1));
+  line-height: 1.2;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.ov-empty__chip:hover {
+  background-color: #badfff80;
+}

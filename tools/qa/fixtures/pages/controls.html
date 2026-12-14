@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>QA fixture: controls inventory</title>
+<style>
+  body { font: 16px sans-serif; } .big { min-width: 48px; min-height: 48px; }
+  .fake { display: inline-block; padding: 14px; background: #ddd; cursor: pointer; }
+</style></head>
+<body>
+<button class="big" data-qa="named-ok">Named and labelled</button>
+<button class="big">No data-qa here</button>
+<button class="big" data-qa="icon-no-name"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg></button>
+<button class="big" data-qa="dup">Duplicate one</button><button class="big" data-qa="dup">Duplicate two</button>
+<button data-qa="tiny" style="width:20px;height:20px;padding:0" aria-label="tiny"></button>
+<button class="big" data-qa="disabled-one" disabled>Disabled</button>
+<div class="fake" data-qa="pointer-div">I only look clickable</div>
+<div class="fake">Pointer div without data-qa</div>
+<div tabindex="-1" data-qa="not-a-control" class="big">tabindex -1</div>
+<div tabindex="0" data-qa="focus-div" class="big">tabindex 0</div>
+<button class="big" data-qa="hidden-one" style="display:none">Hidden</button>
+<div inert><button class="big" data-qa="inert-one">Inert</button></div>
+<a class="big" data-qa="link-one" href="#x" style="display:inline-block">A link</a>
+<details><summary data-qa="summary-one">Summary</summary>text</details>
+<select data-qa="select-one" aria-label="Pick"><option>a</option></select>
+<textarea data-qa="area-one" aria-label="Notes"></textarea>
+<div role="tab" data-qa="tab-one" class="big" tabindex="0">Tab</div>
+<input data-qa="input-one" aria-label="Plain input">
+</body></html>

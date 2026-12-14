@@ -1,0 +1,185 @@
+/*
+ * tr.morePill / tr.expandedStats: the toggle row under a bus card (Figma set "Frame 221": the pill 159 x 46, bottom right, 33 px from the row's right edge;
+ * the open block 216 px high: tiles 532 x 216 on the left, the statistics panel 900 x 214 on the right). The row is as wide as the card it belongs to
+ * (card 42: 1443, card 85: 1435, card 101: 1438, from the instances of the main frame). Height 46 -> 216 in 0.3 s ease-out.
+ */
+.tr-more {
+  position: relative;
+  flex: none;
+  width: 1443px;
+  height: 46px;
+  transition: height var(--dur-base) var(--ease-out);
+}
+.tr-more--85 { width: 1435px; }
+.tr-more--101 { width: 1438px; }
+.tr-more.is-open { height: 216px; }
+
+.tr-more__pill {
+  position: absolute;
+  right: 33px;
+  top: 0;
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    visibility 0s linear 0s,
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.tr-more.is-open .tr-more__pill {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    visibility 0s linear var(--dur-base);
+}
+
+/* the clip keeps the 216 px block inside the growing row */
+.tr-more__clip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.tr-more__close {
+  visibility: hidden;
+  transition: visibility 0s linear var(--dur-base);
+}
+.tr-more.is-open .tr-more__close {
+  visibility: visible;
+  transition: visibility 0s linear 0s;
+}
+
+.tr-stats {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 1443px;
+  height: 216px;
+  color: var(--c-white);
+  text-shadow: var(--sh-text);
+}
+/* inside the row: on top of each other with the pill, faded in and out */
+.tr-more__clip > .tr-stats {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    visibility 0s linear var(--dur-base);
+}
+.tr-more.is-open .tr-more__clip > .tr-stats {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+/* ---- the four tiles ---- */
+.tr-stats__tiles {
+  display: grid;
+  grid-template-columns: 266px 266px;
+  grid-template-rows: 104px 104px;
+  row-gap: 8px;
+  flex: none;
+  width: 532px;
+  height: 216px;
+}
+.tr-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-left: 4px solid var(--tr-tone);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--tr-gradient-soft);
+  text-align: center;
+}
+.tr-tile__label {
+  margin-bottom: -4px;
+  font-size: var(--fs-30);
+  font-weight: 400;
+  line-height: 36px;
+  white-space: nowrap;
+}
+.tr-tile__value {
+  font-size: var(--fs-35);
+  font-weight: 700;
+  line-height: 42px;
+  white-space: nowrap;
+}
+/* the English stop names of the tiles are set in capitals like the strip labels (EASIER page: DOWNTOWN, CITY CENTER) */
+#stage[data-lang="en"] .tr-tile__value--stop { text-transform: uppercase; }
+
+/* ---- the statistics panel ---- */
+.tr-stats__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: none;
+  width: 900px;
+  height: 214px;
+  padding: 2px 10px;
+  border-radius: 8px;
+  background: var(--c-glass);
+}
+.tr-stats__title {
+  font-size: var(--fs-36);
+  font-weight: 700;
+  line-height: 43px;
+  text-align: left;
+}
+.tr-stats__cols {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 154px;
+}
+.tr-stats__col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: none;
+}
+.tr-stats__col--a { width: 313.341px; height: 154px; }
+.tr-stats__col--b { width: 330px; height: 152px; }
+.tr-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1px 0;
+  border-bottom: 1.832px solid var(--c-glass);
+}
+.tr-stats__col--b .tr-stat { border-bottom-width: 1.65px; }
+.tr-stat__label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: pre;
+}
+.tr-stat__emoji {
+  font-size: var(--fs-36);
+  line-height: 43px;
+}
+.tr-stat__text {
+  font-size: var(--fs-32);
+  font-weight: 400;
+  line-height: 38px;
+}
+.tr-stat__value {
+  font-size: var(--fs-35);
+  font-weight: 700;
+  line-height: 42px;
+  white-space: nowrap;
+}

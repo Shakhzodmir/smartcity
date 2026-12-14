@@ -1,0 +1,132 @@
+/*
+ * Design tokens: the single source of truth for values (docs/ARCHITECTURE.md section 7).
+ * Numbers come from the Figma file SMART CITY (frame "transport KOR", .work/figma/ctx-transit-clear.txt).
+ * Anything marked PROPOSAL is not in Figma. Area-local values live at the top of the area's own css file.
+ */
+
+:root {
+  /* ---- stage ---- */
+  --stage-w: 1920px;
+  --stage-h: 3414px;
+  --pr-w: 300px;                       /* PROPOSAL: width of the presenter panel (outside the stage) */
+
+  /* ---- colours ---- */
+  --c-white: #ffffff;
+  --c-ink: #333333;                    /* seats badge text */
+  --c-glass: #badfff59;                /* glass fill: header, tabs, chips, pills, rail */
+  --c-glass-soft: #badfff33;           /* glass fill: cards */
+  --c-line: #ffffffbf;                 /* glass border */
+  --c-line-mid: #ffffff80;             /* notice bar, small chips */
+  --c-line-faint: #ffffff2e;           /* rail and round buttons */
+  --c-track: #ffffff2e;                /* bus progress track */
+  --c-focus: #ffe066;                  /* PROPOSAL: keyboard focus ring (visible on sky blue and on white glass) */
+  --c-sky-fallback: #1d5a96;
+  --c-letterbox: #060d1a;              /* PROPOSAL: the area around the stage */
+  --c-overlay-dim: #04122e99;          /* PROPOSAL: backdrop of windows */
+  --c-window: #1d5a96d9;               /* PROPOSAL: window panels need a calmer fill than the glass */
+  --c-toast: #0a2a4ee6;                /* PROPOSAL */
+  --c-ok: #10b981;
+  --c-warn: #ffb020;                   /* PROPOSAL */
+  --c-error: #ff6b6b;                  /* PROPOSAL */
+
+  /* route and line colours (docs: red 42, green 85, blue 101; metro 1 blue, 2 green, 3 orange) */
+  --c-route-red: #ef4444;
+  --c-route-red-dark: #dc2626;
+  --c-route-red-text: #e73939;
+  --c-route-green: #10b981;
+  --c-route-green-dark: #059669;
+  --c-route-blue: #0789c3;
+  --c-route-blue-dark: #005883;
+  --c-line-1: #0789c3;
+  --c-line-2: #10b981;
+  --c-line-3: #ff7a00;
+  --g-route-red: linear-gradient(131.4deg, #ef4444 0%, #dc2626 100%);
+  --g-route-green: linear-gradient(131.9deg, #10b981 0%, #059669 100%);
+  --g-route-blue: linear-gradient(131.9deg, #0789c3 0%, #005883 100%);
+
+  /* ---- radius ---- */
+  --r-14: 14px;                        /* bus cards, metro cards */
+  --r-16: 16px;                        /* route number badge */
+  --r-20: 20px;                        /* header, tabs, chips, pills */
+  --r-22: 22px;                        /* notice bar */
+  --r-round: 999px;
+
+  /* ---- blur ---- */
+  --blur-4: 4px;                       /* round buttons */
+  --blur-5: 5px;                       /* cards, notice bar */
+  --blur-7: 7.02px;                    /* rail buttons */
+  --blur-overlay: 8px;                 /* PROPOSAL */
+
+  /* ---- shadows ---- */
+  --sh-text: 0 5px 10px #00000040;
+  --sh-text-tab: 0 4px 4px #00000040;
+  --sh-text-clock: 0 6.363px 15.908px #00000059;
+  --sh-text-city: 0 8.8px 17.6px #00000040;
+  --sh-rail: 0 14.039px 56.158px 0 #00000033;
+  --sh-round: 0 8px 32px 0 #00000033;
+  --sh-chip: 0 2px 4px 0 #00000040;
+  --sh-window: 0 24px 80px 0 #00000066;  /* PROPOSAL */
+
+  /* ---- fonts ---- */
+  /* Barlow Condensed (bundled, assets/fonts) stands in for Agency FB; Hangul and emoji come from the visitor's system.
+     Neither "Agency FB" nor "Segoe UI" may be named here: visitors do not have them (docs/ARCHITECTURE.md addendum 6). */
+  --f-ui: "Barlow Condensed", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
+  --f-panel: system-ui, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", sans-serif;  /* presenter panel only */
+
+  /* ---- font sizes (px as in Figma; inside the stage everything is plain px) ---- */
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-30: 30px;
+  --fs-31: 31px;
+  --fs-32: 32px;
+  --fs-35: 35px;
+  --fs-36: 36px;
+  --fs-37: 37px;
+  --fs-40: 40px;
+  --fs-45: 45px;
+  --fs-50: 50px;
+  --fs-52: 52px;
+  --fs-55: 55px;
+  --fs-64: 64px;
+  --fs-70: 70px;
+
+  /* ---- spacing ---- */
+  --sp-5: 5px;
+  --sp-10: 10px;
+  --sp-15: 15px;
+  --sp-20: 20px;
+  --sp-30: 30px;
+  --sp-40: 40px;
+
+  /* ---- motion (the prototype: tab dissolve 0.19 s, variant swaps 0.3-0.4 s, live animations 1.4-1.8 s; easing "ease out") ---- */
+  --dur-instant: 0ms;
+  --dur-fast: 190ms;
+  --dur-base: 300ms;
+  --dur-slow: 400ms;
+  --dur-progress: 1500ms;
+  --ease-out: cubic-bezier(0, 0, 0.58, 1);
+
+  /* ---- layers inside the stage: bg < fx < content < rail < overlay < toast < voice ---- */
+  --z-bg: 0;
+  --z-fx: 10;
+  --z-content: 20;
+  --z-rail: 30;
+  --z-overlay: 40;
+  --z-toast: 50;
+  --z-voice: 60;
+
+  /* ---- sky at night (Figma night screen "main-night-ko": the day sky under a flat black 50 % overlay; the glass is NOT changed at night) ---- */
+  --g-sky-night: rgba(0, 0, 0, 0.5); /* a flat colour (the name is kept from the earlier gradient); lies over the sky and over the rain / storm tint */
+
+  /* ---- sky tints (PROPOSAL: rain and storm are not in Figma; they lie on the overcast sky and under the night overlay) ---- */
+  --g-sky-rain: linear-gradient(180deg, #1c2f4a73 0%, #1a2a4073 100%);
+  --g-sky-storm: linear-gradient(180deg, #120f2699 0%, #0c1020b3 100%);
+}
+
+/* Night: the glass tokens (--c-glass, --c-glass-soft, --c-line, --c-line-mid, --c-line-faint) are the SAME as by day, as on the Figma night screen
+   (header strip (83,105,131) over the sky (27,42,64) = alpha 0.350 on all channels, like #badfff59 by day). Only the fills of windows and toasts,
+   which are no glass and not in Figma, are a little darker (PROPOSAL). Scoped to the stage so the presenter panel keeps its own look. */
+#stage[data-day="night"] {
+  --c-window: #0f2f5ce6;
+  --c-toast: #071a33f0;
+}

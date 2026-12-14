@@ -1,0 +1,85 @@
+/*
+ * The two round buttons at the top right. Visible discs are 46 px as in Figma (x 1781.7, y 100 and x 1782, y 161);
+ * each button element is an 80 x 80 touch area (PROPOSAL, the contract asks for 80 px targets). The areas touch but do not overlap:
+ * the moon area ends at y 146, the flag area starts at y 161.
+ */
+.sh-topbtn {
+  position: absolute;
+  z-index: var(--z-content);
+  width: 80px;
+  height: 80px;
+}
+.sh-topbtn--night {
+  left: 1764.7px;
+  top: 66px;
+}
+.sh-topbtn--lang {
+  left: 1765px;
+  top: 161px;
+}
+.sh-topbtn__disc {
+  position: absolute;
+  left: 17px;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--c-line-faint);
+  border-radius: var(--r-round);
+  background-color: var(--c-glass);
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.sh-topbtn--night .sh-topbtn__disc {
+  top: 34px;
+  -webkit-backdrop-filter: blur(var(--blur-4));
+  backdrop-filter: blur(var(--blur-4));
+  box-shadow: var(--sh-round);
+}
+.sh-topbtn--lang .sh-topbtn__disc {
+  top: 0;
+}
+.sh-topbtn__glyph {
+  font-size: 32px;
+  line-height: 1;
+}
+/* The Figma moon is not centred in its disc: the glyph box is 32 px wide at left 3.67 px and its vertical centre is 20.22 px from the top
+   (padding box of the disc, ctx-transit-clear 1:30524). Flex centring keeps a wider system emoji symmetric around that box. */
+.sh-topbtn--night .sh-topbtn__glyph {
+  position: absolute;
+  left: 3.67px;
+  top: 20.22px;
+  display: flex;
+  justify-content: center;
+  width: 32px;
+  transform: translateY(-50%);
+}
+/* Figma: "border 0.2px solid black", which renders as a faint grey frame (edge pixel 191). Chrome rounds a border under 1 px up to 1 px of
+   pure black, so the frame is a 1 px inner outline of 25 % black, painted over the picture (an outline is drawn above an <img>). */
+.sh-topbtn__flag {
+  width: 24px;
+  height: 20px;
+  object-fit: cover;
+  outline: 1px solid #00000040;
+  outline-offset: -1px;
+}
+.sh-topbtn:hover .sh-topbtn__disc {
+  background-color: #badfff80;
+}
+/* the focus ring hugs the visible disc, not the 80 px touch area */
+.sh-topbtn:focus-visible {
+  outline: none;
+}
+.sh-topbtn:focus-visible .sh-topbtn__disc {
+  outline: 4px solid var(--c-focus);
+  outline-offset: 4px;
+}
+.sh-topbtn[aria-pressed="true"] .sh-topbtn__disc {
+  background-color: #ffffff66;
+  border-color: var(--c-white);
+}
+#stage[data-fx="low"] .sh-topbtn--night .sh-topbtn__disc,
+#stage[data-fx="off"] .sh-topbtn--night .sh-topbtn__disc {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

@@ -1,0 +1,25 @@
+/* ui.badge: route number badge (bus icon 44 x 48 + number Bold 50 px on the route gradient). */
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  padding: 10px 11px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-16);
+  color: var(--c-white);
+  font-size: var(--fs-50);
+  font-weight: 700;
+  line-height: 1.1;
+  text-shadow: var(--sh-text);
+}
+.ui-badge__icon {
+  width: 44px;
+  height: 48px;
+  object-fit: cover;
+  object-position: bottom;
+}
+.ui-badge--red { background: var(--g-route-red); }
+.ui-badge--green { background: var(--g-route-green); }
+.ui-badge--blue { background: var(--g-route-blue); }
+.ui-badge--orange { background: var(--c-line-3); }

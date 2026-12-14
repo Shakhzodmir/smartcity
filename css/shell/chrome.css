@@ -1,0 +1,160 @@
+/*
+ * Header and tab bar. Coordinates are stage px from the Figma frame "transport KOR" (docs: .work/figma/ctx-transit-clear.txt).
+ * Fixed widths of the three header blocks reproduce the Figma layout whatever the font does.
+ * The stand-in fonts (Barlow Condensed digits, the system gothic for Hangul) are wider than Agency FB, so a line can be wider than its fixed
+ * box. A nowrap line that overflows a block box stays start-aligned and only sticks out on one side; the blocks below are flex containers
+ * with centred items instead, so any overflow is symmetric and the date stays centred under the time, the title in its box.
+ */
+
+/* ---- header: 1435 x 187 at (243, 67), radius 20, padding 35 / 33 ---- */
+.sh-header {
+  position: absolute;
+  left: 243px;
+  top: 67px;
+  z-index: var(--z-content);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 1435px;
+  height: 187px;
+  padding: 0 34px; /* + the 1 px border = 35 */
+}
+.sh-header__title {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 346px;
+  font-size: var(--fs-52);
+  line-height: 62px;
+  white-space: nowrap;
+  text-shadow: var(--sh-text);
+}
+.sh-clock {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 337px;
+  text-align: center;
+  text-shadow: var(--sh-text-clock);
+}
+.sh-clock__time {
+  font-size: var(--fs-70);
+  line-height: 84px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sh-clock__date {
+  font-size: var(--fs-37);
+  line-height: 37px;
+  white-space: nowrap;
+}
+.sh-city {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 339px;
+  height: 66px;
+}
+.sh-city__name {
+  flex: none;
+  width: 77px;
+  font-size: var(--fs-36);
+  line-height: 48px;
+  white-space: nowrap;
+  text-shadow: var(--sh-text-city);
+}
+/* The Figma text is " 서울" with a leading space (Segoe UI 36 px, about 9 px). A leading space collapses under nowrap, so indent the Korean name;
+   the box stays 77 px wide, nothing else moves. The English "Seoul" has no space in Figma. */
+#stage[data-lang="ko"] .sh-city__name {
+  text-indent: 9px;
+}
+.sh-city__icon {
+  position: relative;
+  flex: none;
+  width: 111px;
+  height: 66px;
+  /* Figma: the header weather icon has a soft drop shadow (0 / 8.5 px, blur 14, black 23 %). CSS drop-shadow follows the alpha of the
+     artwork and shows through translucent shapes, Figma hides it behind them, so with the translucent cloud art of today the shadow
+     below the cloud is weaker (about 8 % darker than the sky instead of 19 %) and the cloud itself loses about 4 % brightness. It is the
+     reviewer's number (SV-07); judge it again when the weather area has fixed the cloud art (SV-02).
+     A filter makes this box a backdrop root: a backdrop-filter on a layer inside it (one possible fix for the cloud blur of SV-02) would
+     see only the icon layers and not the sky. Today the layers are plain img elements, so nothing is lost; see docs/REQUESTS.md. */
+  filter: drop-shadow(0 8.5px 14px rgba(0, 0, 0, 0.23));
+}
+/* the square icon box is 111 px high; its artwork is centred in it, so centre the box on the 66 px row */
+.sh-city__icon .ui-wxicon {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.sh-city__temp {
+  flex: none;
+  width: 92px;
+  text-align: right;
+  font-size: var(--fs-55);
+  font-weight: 700;
+  line-height: 66px;
+  white-space: nowrap;
+  text-shadow: var(--sh-text-city);
+}
+
+/* ---- tab bar: 1435 x 216 at (243, 270), four 326 x 216 tabs ---- */
+.sh-tabbar {
+  position: absolute;
+  left: 243px;
+  top: 270px;
+  z-index: var(--z-content);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 1435px;
+  height: 216px;
+}
+
+/* tab icons (Figma sizes); the spans must be blocks, an inline span ignores width and height */
+.sh-ticon {
+  display: block;
+}
+.sh-ticon--bus {
+  width: 120.224px;
+  height: 129px;
+  object-fit: cover;
+  object-position: bottom;
+}
+.sh-ticon--weather {
+  position: relative;
+  width: 143px;
+  height: 110px;
+}
+.sh-ticon__sun {
+  position: absolute;
+  left: -17.78px;
+  top: -78.26px;
+  width: 238.129px;
+  height: 238.129px;
+  max-width: none;
+}
+.sh-ticon__cloud {
+  position: absolute;
+  left: 0;
+  top: 40.7px;
+  width: 143px;
+  height: 69.3px;
+  max-width: none;
+}
+.sh-ticon--news {
+  position: relative;
+  width: 170px;
+  height: 135px;
+  overflow: hidden;
+}
+.sh-ticon__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

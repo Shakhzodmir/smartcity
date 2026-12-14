@@ -1,0 +1,45 @@
+/* ui.railButton: round-square button of the left rail (80.727 px, radius 21.059, blur 7.02, border 1.755 px: drawn 2 px wide, as in the Figma render;
+   Chrome draws a 1.755 px border 1 px wide). */
+.ui-rail-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 80.727px;
+  height: 80.727px;
+  border: 2px solid var(--c-line-faint);
+  border-radius: 21.059px;
+  background-color: var(--c-glass);
+  -webkit-backdrop-filter: blur(var(--blur-7));
+  backdrop-filter: blur(var(--blur-7));
+  box-shadow: var(--sh-rail);
+  color: var(--c-white);
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.ui-rail-btn__emoji {
+  font-size: 41.777px;
+  line-height: 1;
+  pointer-events: none;
+}
+.ui-rail-btn:hover,
+.ui-rail-btn.is-hover {
+  background-color: #badfff80;
+}
+.ui-rail-btn:active,
+.ui-rail-btn.is-pressed {
+  transform: scale(0.96);
+}
+.ui-rail-btn[aria-pressed="true"] {
+  background-color: #ffffff66;
+  border-color: var(--c-white);
+}
+.ui-rail-btn.is-focus {
+  outline: 4px solid var(--c-focus);
+  outline-offset: 4px;
+}
+#stage[data-fx="low"] .ui-rail-btn,
+#stage[data-fx="off"] .ui-rail-btn {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

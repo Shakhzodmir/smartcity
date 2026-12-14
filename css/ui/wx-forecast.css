@@ -1,0 +1,124 @@
+/*
+ * wx.hourCol and wx.dayRow. Figma: column 247 x 300 (radius 16, border 1 px white, fill #badfff59): time Regular 48 at y 10 (57 high), icon 170 x 141 at y 84,
+ * temperature Bold 40 at y 242 (48 high). Row 1375 x 220 (radius 16, border 1 px #ffffff2e): padding 10 x 30, items spread evenly (day 261, icon 170, range 225, condition 127).
+ * The borders are inset rings (no layout change). The weather icon is the shared ui.weatherIcon in a 170 x 141 slot.
+ */
+.wx-ico {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 170px;
+  height: 141px;
+}
+.wx-ico > .ui-wxicon {
+  position: absolute;
+  left: 0;
+  top: -14.5px; /* the square icon box is 170 px high, the Figma icon group 141 px: centred */
+}
+
+.wx-hour {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  width: 247px;
+  height: 300px;
+  padding: 10px 0;
+  border-radius: 16px;
+  background-color: var(--c-glass);
+  box-shadow: inset 0 0 0 1px var(--c-white);
+  color: var(--c-white);
+  text-align: center;
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.wx-hour__time {
+  height: 57px;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 57px;
+  white-space: nowrap;
+}
+.wx-hour__icon { margin-top: 17px; }
+.wx-hour__temp {
+  height: 48px;
+  margin-top: 17px;
+  font-size: var(--fs-40);
+  font-weight: 700;
+  line-height: 48px;
+  white-space: nowrap;
+}
+
+.wx-day {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  width: 1375px;
+  height: 220px;
+  padding: 10px 30px;
+  border-radius: 16px;
+  background-color: var(--c-glass);
+  box-shadow: inset 0 0 0 1px var(--c-line-faint);
+  color: var(--c-white);
+  text-shadow: var(--sh-text);
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.wx-day__name {
+  flex: none;
+  width: 261px;
+  font-size: var(--fs-64);
+  font-weight: 400;
+  line-height: 77px;
+  white-space: nowrap;
+}
+.wx-day__range {
+  flex: none;
+  min-width: 225px;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 57px;
+  white-space: nowrap;
+}
+.wx-day__cond {
+  flex: none;
+  min-width: 127px;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 57px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* states (PROPOSAL) */
+.wx-hour:hover,
+.wx-hour.is-hover,
+.wx-day:hover,
+.wx-day.is-hover {
+  background-color: #badfff80;
+}
+.wx-hour:active,
+.wx-hour.is-pressed,
+.wx-day:active,
+.wx-day.is-pressed {
+  transform: scale(0.98);
+}
+.wx-hour[aria-pressed="true"] {
+  background-color: #badfff99;
+  box-shadow: inset 0 0 0 5px var(--c-white);
+}
+.wx-day[aria-pressed="true"] {
+  background-color: #badfff80;
+  box-shadow: inset 0 0 0 4px var(--c-line);
+}
+/* the lists clip their cells: the focus ring goes inside */
+.wx-hour:focus-visible,
+.wx-hour.is-focus,
+.wx-day:focus-visible,
+.wx-day.is-focus {
+  outline: 4px solid var(--c-focus);
+  outline-offset: -10px;
+}
+:lang(en) .wx-day__name,
+:lang(en) .wx-day__cond { text-transform: uppercase; }

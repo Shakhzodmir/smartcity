@@ -1,0 +1,59 @@
+/*
+ * nw.moreLink: "더 보기 ->" under the photo (Figma: 172 x 41, text Regular 35 px, a 33 px arrow line, drop-shadow 0 4px 2px #00000040).
+ * PROPOSAL: it is a toggle button; open it reads "닫기" / "close" and the arrow turns up. The touch target is 80 px high (an invisible area around it).
+ */
+.nw-more {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  width: 172px;
+  height: 41px;
+  font-size: var(--fs-35);
+  line-height: 41px;
+  letter-spacing: inherit;
+  word-spacing: inherit;
+  white-space: nowrap;
+  filter: var(--nw-sh-link);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.nw-more::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  top: -20px;
+  bottom: -20px;
+}
+.nw-more__arrow {
+  flex: none;
+  width: 34px;
+  height: 15px;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.nw-more:hover .nw-more__arrow,
+.nw-more.is-hover .nw-more__arrow {
+  transform: translateX(5px);
+}
+.nw-more.is-open .nw-more__arrow {
+  transform: rotate(-90deg);
+}
+.nw-more.is-open:hover .nw-more__arrow,
+.nw-more.is-open.is-hover .nw-more__arrow {
+  transform: rotate(-90deg) translateX(5px);
+}
+.nw-more:hover .nw-more__text,
+.nw-more.is-hover .nw-more__text {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+.nw-more:active,
+.nw-more.is-pressed {
+  transform: scale(0.96);
+}
+.nw-more.is-focus {
+  outline: 4px solid var(--c-focus);
+  outline-offset: 4px;
+}

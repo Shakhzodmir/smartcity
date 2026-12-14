@@ -1,0 +1,125 @@
+/*
+ * ge.cursor: the virtual hand of the gesture control (PROPOSAL, not in Figma). Sizes are plain stage px.
+ * Placed by gesture.js through --ge-x / --ge-y (centre, stage px); the dwell progress is the custom property --ge-p (0..1), so it needs no animation
+ * and still shows in reduced-motion and QA mode.
+ */
+.ge-cursor {
+  --ge-size: 160px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: var(--ge-size);
+  height: var(--ge-size);
+  margin: calc(var(--ge-size) / -2) 0 0 calc(var(--ge-size) / -2);
+  transform: translate3d(var(--ge-x, 960px), var(--ge-y, 1707px), 0);
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+/* inside the UI Kit the cursor is just a box on the page */
+.ge-cursor--static {
+  position: relative;
+  left: auto;
+  top: auto;
+  margin: 0;
+  transform: none;
+}
+
+.ge-cursor__ring {
+  position: absolute;
+  inset: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid var(--c-line);
+  border-radius: var(--r-round);
+  background-color: var(--c-glass);
+  -webkit-backdrop-filter: blur(var(--blur-5));
+  backdrop-filter: blur(var(--blur-5));
+  box-shadow: var(--sh-round);
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+#stage[data-fx="low"] .ge-cursor__ring,
+#stage[data-fx="off"] .ge-cursor__ring {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: #3f7fbfcc;
+}
+
+.ge-cursor__glyph {
+  display: none;
+  font-size: 64px;
+  line-height: 1;
+  text-shadow: var(--sh-text);
+}
+.ge-cursor__glyph--point {
+  display: block;
+}
+
+.ge-cursor__progress {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+.ge-cursor__track,
+.ge-cursor__arc {
+  stroke-width: 8px;
+}
+.ge-cursor__track {
+  stroke: var(--c-line-faint);
+  opacity: 0;
+}
+.ge-cursor__arc {
+  stroke: var(--c-focus);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - 100 * var(--ge-p, 0));
+  opacity: 0;
+}
+/* the progress ring is shown while the hand holds still over a control */
+.ge-cursor[data-state="dwell"] .ge-cursor__track,
+.ge-cursor[data-state="dwell"] .ge-cursor__arc {
+  opacity: 1;
+}
+
+/* states: hover = over a control (yellow edge), dwell = the ring fills, pinch = fingers together, palm = open hand, lost = fades out */
+.ge-cursor[data-state="hover"] .ge-cursor__ring,
+.ge-cursor[data-state="dwell"] .ge-cursor__ring {
+  border-color: var(--c-focus);
+}
+.ge-cursor[data-state="pinch"] .ge-cursor__ring {
+  transform: scale(0.82);
+  background-color: #ffffff73;
+  border-color: var(--c-white);
+}
+.ge-cursor[data-state="pinch"] .ge-cursor__glyph--point,
+.ge-cursor[data-state="palm"] .ge-cursor__glyph--point {
+  display: none;
+}
+.ge-cursor[data-state="pinch"] .ge-cursor__glyph--pinch,
+.ge-cursor[data-state="palm"] .ge-cursor__glyph--palm {
+  display: block;
+}
+.ge-cursor[data-state="palm"] .ge-cursor__ring {
+  transform: scale(1.12);
+  border-color: var(--c-focus);
+  background-color: #ffe0663d;
+}
+.ge-cursor[data-state="lost"] {
+  opacity: 0;
+}
+
+/* a soft glow while the hand is over a control; none with reduced motion (the OS setting, the in-app setting, QA mode all switch animations off) */
+@keyframes ge-glow {
+  0%, 100% { box-shadow: var(--sh-round), 0 0 0 0 #ffe06600; }
+  50% { box-shadow: var(--sh-round), 0 0 40px 8px #ffe06666; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #stage:not([data-reduced="1"]) .ge-cursor[data-state="hover"] .ge-cursor__ring {
+    animation: ge-glow 1.6s ease-in-out infinite;
+  }
+}

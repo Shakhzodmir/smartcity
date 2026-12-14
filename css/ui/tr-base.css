@@ -1,0 +1,105 @@
+/*
+ * TRANSIT tab, shared parts. Numbers come from the Figma frame "transport KOR" (.work/figma/ctx-transit-clear.txt) and from the component sets of the
+ * opened states (toggle, notice, metro card); everything marked PROPOSAL is not in Figma.
+ * Figma measures a box from its OUTER edge (a border is an overlay, not part of the padding): a card that carries absolutely placed children has an
+ * inner box that spans the OUTER box (.tr-card__box, .tr-metro__box), so the Figma numbers are used as they are.
+ * Area-local values live here as --tr-* custom properties. The route colour of a bus component comes from its data-bus attribute.
+ */
+:root {
+  --tr-move-fast: 800ms;               /* the way back to the first stop (the last step of the loop) */
+  --tr-gradient-soft: linear-gradient(117.75deg, rgba(195, 227, 255, 0.45) 0%, rgba(186, 223, 255, 0.02) 100%);
+  --tr-gradient-white: linear-gradient(122.97deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.02) 100%);
+  --tr-amber-from: #fbbf24;
+  --tr-amber-to: #f59e0b;
+  --tr-delay-green-from: #34d399;      /* PROPOSAL: the Figma delay value is amber only (delay +2); on time and late values need their own colours */
+  --tr-delay-green-to: #10b981;
+  --tr-delay-red-from: #ef4444;        /* EASIER page, card 101: delay "+ 7 MIN" in a red gradient (the limit between amber and red is a PROPOSAL: 3 min) */
+  --tr-delay-red-to: #dc2626;
+}
+
+/* the route colours: text and border (tone), the dots and the elapsed line of the strip, the marker gradient */
+.tr-b[data-bus="42"] {
+  --tr-tone: #e73939;
+  --tr-dot: #e73939;
+  --tr-elapsed: #e93b3b;
+  --tr-marker: linear-gradient(135.84deg, #ef4444 0%, #dc2626 100%);
+}
+.tr-b[data-bus="85"] {
+  --tr-tone: #10b981;
+  --tr-dot: #0fb57e;
+  --tr-elapsed: #0fb57e;
+  --tr-marker: linear-gradient(139.17deg, #10b981 0%, #059669 100%);
+}
+.tr-b[data-bus="101"] {
+  --tr-tone: #0789c3;
+  --tr-dot: #0789c3;
+  --tr-elapsed: #0789c3;
+  --tr-marker: linear-gradient(139.17deg, #0789c3 0%, #0378b4 100%);
+}
+
+/* the metro line colours; plate = the colour of the train (Figma: line 1 #0378b4 / #015581, line 2 #10b981 / #00764f, line 3 #ff7a00 / #964800) */
+.tr-l[data-line="1"] {
+  --tr-line: #0789c3;
+  --tr-plate: #0378b4;
+  --tr-plate-edge: #015581;
+}
+.tr-l[data-line="2"] {
+  --tr-line: #10b981;
+  --tr-plate: #10b981;
+  --tr-plate-edge: #00764f;
+}
+.tr-l[data-line="3"] {
+  --tr-line: #ff7a00;
+  --tr-plate: #ff7a00;
+  --tr-plate-edge: #964800;
+}
+
+/* the invisible overlay button of a card or bar (the whole Figma item is the button) */
+.tr-hit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  z-index: 3;
+}
+.tr-hit:focus-visible {
+  outline: 4px solid var(--c-focus);
+  outline-offset: -8px;
+}
+
+/* "Demo" label: a small static glass pill (PROPOSAL: the data of this tab is simulated, docs/ARCHITECTURE.md addendum 7) */
+.tr-demo {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 28px;
+  padding: 0 14px;
+  font-size: var(--fs-20);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* the delay value of the statistics: gradient text; the shadow is a drop-shadow so that it falls behind the gradient (a text-shadow would shine through) */
+.tr-grad {
+  background-image: linear-gradient(122.108deg, var(--tr-amber-from) 0%, var(--tr-amber-to) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  text-transform: uppercase;
+  text-shadow: none;
+  filter: drop-shadow(0 5px 10px #00000040);
+}
+.tr-grad[data-tone="green"] {
+  background-image: linear-gradient(122.108deg, var(--tr-delay-green-from) 0%, var(--tr-delay-green-to) 100%);
+}
+.tr-grad[data-tone="red"] {
+  background-image: linear-gradient(118.248deg, var(--tr-delay-red-from) 0%, var(--tr-delay-red-to) 100%);
+}

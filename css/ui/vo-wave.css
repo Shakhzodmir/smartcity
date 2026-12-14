@@ -1,0 +1,47 @@
+/* Voice area 3/8: vo.wavePanel, the recognition panel (Figma 1:5157, 1435 x 257). */
+.vo-wave {
+  height: 257px;
+  overflow: hidden;
+  background-color: #011e37;
+}
+.vo-wave__canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* the status text of the Figma raster: "인식 중...", about 80 px, light, white at 80 %, centred (x 560..870 of the panel, centre 715) and 13 px above the middle */
+.vo-wave__status {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 231px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Malgun Gothic Semilight", var(--f-ui);
+  font-size: 80px;
+  font-weight: 300;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 0 24px rgba(0, 200, 255, 0.35);
+  pointer-events: none;
+}
+.vo-wave__close {
+  right: 20px;
+  top: 20px;
+}
+/* a long message (an error of the recogniser): smaller, up to two lines, kept away from the round close button */
+.vo-wave[data-long="1"] .vo-wave__status {
+  padding: 0 150px;
+  font-size: 40px;
+  line-height: 1.25;
+  white-space: normal;
+  text-align: center;
+  text-shadow: 0 0 14px rgba(0, 0, 0, 0.5);
+}

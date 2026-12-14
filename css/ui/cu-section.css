@@ -1,0 +1,35 @@
+/*
+ * cu.section: the three glass panels of the culture tab (Figma frames 1:30317 "Frame 74" 1436 x 862, 1:30330 "Frame 76" 1436 x 775,
+ * 1:30354 "Frame 77" 1436 x 772; radius 14, fill #badfff33, border 2 px #ffffffbf; the look itself is ui.glass soft + thick + r14).
+ * Figma strokes take no layout space, so the paddings are the Figma paddings minus the 2 px border. The heights are NOT fixed: they come out
+ * of the content (862 / 775 / 772 when every card is closed) and grow when a card is opened.
+ */
+.cu-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 1436px;
+  padding: 31px 53px; /* Figma 33 / 55 */
+}
+.cu-section__title {
+  font-size: var(--fs-40);
+  font-weight: 700;
+  line-height: 48px;
+  text-transform: capitalize;
+}
+
+/* section 1: the sight card, then the tips and quote row; Figma gap 10, padding 33 / 33 / 27 (top / sides / bottom) */
+.cu-section--sight {
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 25px;
+}
+/* section 2: title, two cards, spread over 775 px = gaps of 13.5; the bottom padding is 21 */
+.cu-section--eats {
+  gap: 13.5px;
+  padding-bottom: 19px;
+}
+/* section 3: 772 px = gaps of 6 */
+.cu-section--cafes {
+  gap: 6px;
+}

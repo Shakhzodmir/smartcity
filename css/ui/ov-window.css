@@ -1,0 +1,123 @@
+/*
+ * ov.window: the frame of the search, emergency info and settings windows (Figma ICONS page, frames 1:33405 / 1:33673 / 1:34109).
+ * 1159 px wide; fill #00325e80, border 1 px #ffffffbf, radius 60; padding 78 / 55 from the frame edge (the 1 px border is part of it, so 77 / 54 here).
+ * The Korean MAIN frames are the master: the Search and Emergency titles are 96 px there (Hangul is wider), Settings 128 px; the English frames are 128 px.
+ * The close "X" is text in Figma (Advent Pro 82.9 px, not bundled): a drawn glyph of the same shape, 110 px touch area centred on it.
+ * Sizes of text and controls are multiplied by --text-scale (the text size setting, 1 where there is no stage; see css/overlays/settings-textscale.css).
+ */
+.ui-window.ov-win {
+  position: relative;
+  display: block;
+  width: 1159px;
+  max-width: none;
+  min-height: var(--ov-min-h, 365px); /* the design height of each window; css/overlays/*.css sets it */
+  max-height: none;
+  padding: 54px 77px 54px;
+  border: 1px solid #ffffffbf;
+  border-radius: 60px;
+  background-color: #00325e80;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  overflow: visible;
+  color: var(--c-white);
+}
+#stage[data-lang="en"] .ov-win,
+.ov-win--settings {
+  --ov-title-fs: 128px;
+}
+/*
+ * Korean text. The Figma render sets the Hangul in a font whose syllables are about 0.92 em wide and 7 % lower than those of Malgun Gothic (the system
+ * font of the kiosk; docs/ARCHITECTURE.md addendum 6), so at the Figma size every Korean line comes out 7 % wider and higher than in the frame.
+ * --ov-ko is that 0.93 factor; every Hangul text of the three windows is multiplied by it (measured: labels, rows, select value, all within 2 %).
+ * Latin text and numbers keep their size. The titles are bold and tall: size 0.96, a little tighter.
+ */
+#stage[data-lang="ko"] .ov-win {
+  --ov-ko: 0.93;
+  --ov-title-k: 0.96;
+}
+/* English: the stand-in font (Barlow Condensed) is 5 to 10 % wider than the Agency FB of the frames; a little tracking brings the lines back to their length */
+#stage[data-lang="en"] .ov-win {
+  letter-spacing: -0.025em;
+}
+.ov-win button,
+.ov-win input {
+  letter-spacing: inherit; /* form controls do not inherit the tracking by themselves */
+}
+#stage[data-lang="en"] .ov-win .ui-window__title {
+  --ov-title-ls: -0.025em;
+}
+
+.ov-win .ui-window__head {
+  display: block;
+  height: calc(var(--ov-head-h, 168px) * var(--text-scale, 1)); /* the title grows with the text size, the row under it moves down */
+  padding: 0;
+  border: 0;
+}
+.ov-win .ui-window__title {
+  position: relative;
+  top: var(--ov-title-dy, 0px);
+  left: var(--ov-title-dx, 0px);
+  max-width: 880px;
+  font-size: calc(var(--ov-title-fs, 96px) * var(--ov-title-k, 1) * var(--text-scale, 1));
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: var(--ov-title-ls, 0);
+  text-shadow: none;
+  white-space: nowrap;
+}
+#stage[data-lang="ko"] .ov-win .ui-window__title {
+  --ov-title-ls: -0.035em;
+  --ov-title-dy: 6.5px;
+  --ov-title-dx: -2px;
+}
+#stage[data-lang="ko"] .ov-win--settings .ui-window__title {
+  --ov-title-k: 0.97;
+  --ov-title-ls: -0.07em;
+  --ov-title-dy: 7.5px;
+}
+.ov-win .ui-window__body {
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  font-size: inherit;
+  line-height: normal;
+}
+
+/* the close X: a 110 px button centred on the glyph (42 x 58 at x 1036, y 77 of the window; inside the border: minus 1 px) */
+.ov-win .ui-window__close {
+  position: absolute;
+  left: 1001px;
+  top: 50px;
+  width: 110px;
+  height: 110px;
+  border: 0;
+  border-radius: 24px;
+  background: none;
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+.ov-win .ui-window__close::after {
+  content: "";
+  position: absolute;
+  left: 34px;
+  top: 26px;
+  width: 42px;
+  height: 58px;
+  background: url(../../assets/overlays/ov-close-x.svg) center / 100% 100% no-repeat;
+}
+.ov-win .ui-window__close-x {
+  display: none;
+}
+.ov-win .ui-window__close:hover {
+  background: none;
+  transform: scale(1.1);
+}
+.ov-win .ui-window__close:active {
+  transform: scale(0.94);
+}
+
+/* a little more solid where the blur is off (the backdrop has no blur then, the text must stay readable over the busy screen) */
+#stage[data-fx="low"] .ui-window.ov-win,
+#stage[data-fx="off"] .ui-window.ov-win {
+  background-color: #00325ee0;
+}

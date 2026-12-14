@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>QA fixture: beforeunload</title></head>
+<body>
+<button data-qa="touch-me" style="min-height:44px;min-width:44px">Touch me</button>
+<script>
+  window.addEventListener('beforeunload', (e) => { e.preventDefault(); e.returnValue = ''; });
+</script>
+</body></html>

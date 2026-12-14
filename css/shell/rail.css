@@ -1,0 +1,12 @@
+/* The rail: four 80.727 px buttons at stage (147, 195); the pitch is 101.79 px (gap 21.06). */
+.sh-rail {
+  position: absolute;
+  left: 147px;
+  top: 195px;
+  z-index: var(--z-rail);
+  display: flex;
+  flex-direction: column;
+  gap: 21.063px;
+  width: 81px;
+  height: 388px;
+}

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>QA fixture: storage</title></head>
+<body>
+<button data-qa="store" style="min-height:44px;min-width:44px">Store</button>
+<div data-qa="stored"></div>
+<script>
+  const show = () => { document.querySelector('[data-qa=stored]').textContent = String(localStorage.getItem('qa-key')); };
+  document.querySelector('[data-qa=store]').addEventListener('click', () => { localStorage.setItem('qa-key', 'secret'); document.cookie = 'qa=1'; show(); });
+  show();
+</script>
+</body></html>

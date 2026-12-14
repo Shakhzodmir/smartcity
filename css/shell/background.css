@@ -1,0 +1,48 @@
+/*
+ * The sky behind everything (z bg). Three photographic layers from Figma (clear, snow, overcast; assets/bg/sky-*.jpg), tints for rain and
+ * storm (PROPOSAL: not in Figma) and the night overlay.
+ * Night = the day sky of the current mode under a flat black 50 % overlay (--g-sky-night, rgba(0, 0, 0, 0.5)), as on the Figma night screen
+ * (.work/refs/native/main-night-ko.png: every sky pixel is 0.5 x the clear day sky, least squares k 0.500 over 25,090 pixels). The overlay is the
+ * LAST layer, so the rain and storm tints are composed underneath it. The glass does not change at night (css/tokens.css).
+ * The stage itself already shows the sky of the current mode (css/stage.css), so a change only fades the OLD layer out: no flash of a third sky.
+ */
+.sh-bg {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-bg);
+  overflow: hidden;
+  pointer-events: none;
+}
+.sh-bg__layer,
+.sh-bg__tint,
+.sh-bg__night {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+.sh-bg__layer {
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.sh-bg__layer--clear { background-image: url(../../assets/bg/sky-clear.jpg); }
+.sh-bg__layer--snow { background-image: url(../../assets/bg/sky-snow.jpg); }
+.sh-bg__layer--overcast { background-image: url(../../assets/bg/sky-overcast.jpg); }
+.sh-bg__tint--rain { background: var(--g-sky-rain); }
+.sh-bg__tint--storm { background: var(--g-sky-storm); }
+.sh-bg__night { background: var(--g-sky-night); }
+
+#stage[data-wx="clear"] .sh-bg__layer--clear,
+#stage[data-wx="snow"] .sh-bg__layer--snow,
+#stage[data-wx="overcast"] .sh-bg__layer--overcast,
+#stage[data-wx="rain"] .sh-bg__layer--overcast,
+#stage[data-wx="storm"] .sh-bg__layer--overcast {
+  opacity: 1;
+}
+#stage[data-wx="rain"] .sh-bg__tint--rain,
+#stage[data-wx="storm"] .sh-bg__tint--storm {
+  opacity: 1;
+}
+#stage[data-day="night"] .sh-bg__night {
+  opacity: 1;
+}

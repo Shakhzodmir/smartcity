@@ -1,0 +1,14 @@
+<svg width="830" height="300" viewBox="150 620 830 300" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/>
+<stop offset="1" stop-color="#E3F6FA" stop-opacity="0.55"/>
+</linearGradient>
+<filter id="shade" x="-20%" y="-80%" width="140%" height="300%" color-interpolation-filters="sRGB">
+<feDropShadow dx="-14" dy="10" stdDeviation="14" flood-color="#BEDEE3" flood-opacity="0.55"/>
+</filter>
+</defs>
+<rect id="bar0" x="320" y="668" width="600" height="46" rx="23" fill="url(#fill)" filter="url(#shade)"/>
+<rect id="bar1" x="200" y="744" width="560" height="46" rx="23" fill="url(#fill)" filter="url(#shade)"/>
+<rect id="bar2" x="380" y="820" width="520" height="46" rx="23" fill="url(#fill)" filter="url(#shade)"/>
+</svg>

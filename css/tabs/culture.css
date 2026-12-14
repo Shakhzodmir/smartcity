@@ -1,0 +1,56 @@
+/*
+ * Tab "culture": the stack of the three sections. Figma "Frame 93" 1:30316: x 242 (3 px inside the content region that starts at x 239),
+ * width 1436, gap 15; with every card closed the stack is 2439 px high. The panel (1443 x 2852) is the root.
+ */
+.cu-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 1436px;
+  margin-left: 3px;
+}
+/* tips and quote side by side: 643 + 40 + 643 = the 1326 px inside the section; both cards are as high as the higher one */
+.cu-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  width: 1326px;
+}
+/* the "Demo" label sits in the free band above the sight card, at the right edge of the cards */
+.cu-stack__demo {
+  position: absolute;
+  top: 3px;
+  right: 56px;
+}
+
+/*
+ * Korean tracking (PROPOSAL, calibrated against clear-culture-ko.png): the system gothic sets Hangul 6 to 8 % wider than the face of the Figma export.
+ * These values give the line breaks and widths of the frame (the sight card and the tips list break exactly like it). The word spacing gives the
+ * spaces back what the negative tracking takes from them. The quote itself: css/ui/cu-quote.css.
+ */
+#stage[data-lang="ko"] :is(.cu-sight__title, .cu-tips__title, .cu-sight__head, .cu-section__title, .cu-place__name, .cu-place__hours) {
+  word-spacing: 0.08em;
+}
+#stage[data-lang="ko"] :is(.cu-sight__desc, .cu-tips__list, .cu-place__quote) {
+  word-spacing: 0.03em;
+}
+#stage[data-lang="ko"] .cu-sight__title,
+#stage[data-lang="ko"] .cu-tips__title,
+#stage[data-lang="ko"] .cu-quote__title {
+  letter-spacing: -0.06em;
+}
+#stage[data-lang="ko"] .cu-sight__head {
+  letter-spacing: -0.03em;
+}
+#stage[data-lang="ko"] .cu-sight__desc,
+#stage[data-lang="ko"] .cu-tips__list,
+#stage[data-lang="ko"] .cu-place__name,
+#stage[data-lang="ko"] .cu-place__quote {
+  letter-spacing: -0.05em;
+}
+#stage[data-lang="ko"] .cu-section__title,
+#stage[data-lang="ko"] .cu-place__hours,
+#stage[data-lang="ko"] span.cu-place__line[data-i18n] {
+  letter-spacing: -0.04em;
+}

@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>QA fixture: popups</title></head>
+<body>
+<button data-qa="open-window" style="min-height:44px;min-width:44px">Open a window</button>
+<a data-qa="blank-link" href="good.html" target="_blank" rel="noopener" style="display:inline-block;min-height:44px;min-width:44px">New tab link</a>
+<script>
+  document.querySelector('[data-qa=open-window]').addEventListener('click', () => { window.open('about:blank', '_blank'); });
+</script>
+</body></html>

@@ -1,0 +1,72 @@
+/* Voice area 1/8: shared look of the AI voice screen (class prefix vo-; the area's own custom properties are --vo-*). */
+:root {
+  --vo-panel: #122c3d80;              /* Figma voice screen: fill of every panel (the weather screens use #badfff59) */
+  --vo-line: #ffffffbf;               /* border of the panels */
+  --vo-line-faint: #ffffff80;
+  --vo-ok: #10b981;                   /* recommended card border, the 2 line badge */
+  --vo-blue: #0789c3;                 /* bus badge, step numbers */
+  --vo-orange: #ff9d42;
+  --vo-walk: rgba(124, 186, 255, 0.7);   /* the colours of the journey bar */
+  --vo-wait: rgba(255, 157, 66, 0.7);
+  --vo-ride: rgba(16, 185, 129, 0.7);
+  --vo-dim: rgba(255, 255, 255, 0.55);   /* spoken answer: sentences not yet reached */
+  --vo-past: rgba(255, 255, 255, 0.78);  /* spoken answer: sentences already said */
+}
+
+.vo-panel {
+  box-sizing: border-box;
+  position: relative;
+  background-color: var(--vo-panel);
+  border: 1px solid var(--vo-line);
+  border-radius: var(--r-20);
+  color: var(--c-white);
+  font-family: var(--f-ui);
+}
+
+/* a round 80 px control (close, mute, send): the visible disc is 56 px, the button is the 80 px touch target */
+.vo-roundbtn {
+  position: absolute;
+  box-sizing: border-box;
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--c-white);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vo-roundbtn__disc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  box-sizing: border-box;
+  border: 1px solid var(--c-line-faint);
+  border-radius: var(--r-round);
+  background-color: var(--c-glass);
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.vo-roundbtn__disc > svg {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+.vo-roundbtn:hover .vo-roundbtn__disc {
+  background-color: #badfff80;
+}
+.vo-roundbtn:focus-visible {
+  outline: none;
+}
+.vo-roundbtn:focus-visible .vo-roundbtn__disc {
+  outline: 4px solid var(--c-focus);
+  outline-offset: 4px;
+}
+.vo-roundbtn[aria-pressed="true"] .vo-roundbtn__disc {
+  background-color: #ffffff66;
+  border-color: var(--c-white);
+}

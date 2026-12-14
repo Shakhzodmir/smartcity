@@ -1,0 +1,57 @@
+/*
+ * The content region (addendum item 3): stage x 239..1682, y 518..3370 = 1443 x 2852. It scrolls vertically when a tab is taller than
+ * the region (hidden scrollbar; wheel, touch drag and keyboard work). All tab panels share one grid cell so the dissolve can overlap them.
+ * A tab's root is the panel element: 1443 px wide, at least 2852 px high. (Figma content starts at x 243, i.e. 4 px inside the panel.)
+ */
+.sh-content {
+  position: absolute;
+  left: 239px;
+  top: 518px;
+  z-index: var(--z-content);
+  width: 1443px;
+  height: 2852px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  touch-action: pan-y;
+}
+.sh-content::-webkit-scrollbar {
+  display: none;
+}
+.sh-content:focus-visible {
+  outline-offset: -4px;
+}
+
+.sh-panels {
+  display: grid;
+  grid-template-columns: 100%;
+  min-height: 100%;
+}
+.sh-panel {
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 2852px;
+}
+
+/* a tab that no area has built yet */
+.sh-missing {
+  width: 1100px;
+  margin: 60px auto 0;
+  padding: 60px 50px;
+  border: 2px solid var(--c-line);
+  border-radius: var(--r-22);
+  background-color: var(--c-glass);
+  text-align: center;
+  text-shadow: var(--sh-text);
+}
+.sh-missing__title {
+  font-size: var(--fs-52);
+  line-height: 1.2;
+}
+.sh-missing__text {
+  margin-top: 20px;
+  font-size: var(--fs-36);
+  opacity: 0.85;
+}

@@ -1,0 +1,125 @@
+/*
+ * nw.card: a headline card (Figma 1:30166: 990 x 392, radius 16, fill #badfff59 and border 1 px from ui.glass; padding 30 / 26).
+ * Left column x = 30, 556 wide, gap 23, vertically centred: headline Bold 40 / 48, a 164 px body box (Regular 26 / 31), byline Bold 26.
+ * Right column x = 640, 320 wide: the picture at y = 45 and the link at y = 331. The card is 390 px of content between the 1 px borders.
+ * PROPOSAL: the opened card grows by a block with the longer text; the 392 px part does not move.
+ */
+.nw-card {
+  position: relative;
+  width: var(--nw-card-w);
+  min-height: var(--nw-card-h);
+  flex: none;
+  text-align: left;
+}
+.nw-card__main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: 390px;
+  padding: 0 29px;
+}
+.nw-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+  align-self: center;
+  width: 556px;
+  min-width: 0;
+}
+.nw-card__title {
+  margin: 0;
+  font-size: var(--fs-40);
+  font-weight: 700;
+  line-height: 48px;
+  text-shadow: var(--sh-text);
+}
+.nw-card__bodybox {
+  display: flex;
+  align-items: center;
+  height: 164px;
+  overflow: hidden;
+}
+.nw-card__body {
+  margin: 0;
+  font-size: 26px;
+  line-height: 31px;
+}
+.nw-card__byline {
+  margin: 0;
+  height: 31px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 31px;
+  text-shadow: var(--sh-text-tab);
+}
+.nw-card__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 25px;
+  flex: none;
+  width: 320px;
+  padding-top: 44px;
+}
+
+/* the Korean text of the Figma frame breaks after any character (a word never moves to the next line) */
+#stage[data-lang="ko"] .nw-card__title,
+#stage[data-lang="ko"] .nw-card__body,
+#stage[data-lang="ko"] .nw-card__long {
+  word-break: break-all;
+}
+
+/* "New" tag after a refresh (PROPOSAL): in the free band above the picture */
+.nw-card__new {
+  position: absolute;
+  top: 9px;
+  right: 30px;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 14px;
+  font-size: var(--fs-20);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--c-ink);
+  background-color: #ffe066;
+  border-color: #ffffff;
+}
+
+/* the opened part: a thin line, two paragraphs, a close pill at the right */
+.nw-card__more {
+  position: relative;
+  margin: 0 29px;
+  padding: 22px 0 24px;
+}
+.nw-card__more::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background-color: var(--c-line-faint);
+}
+.nw-card__long {
+  margin: 0 0 14px;
+  font-size: 26px;
+  line-height: 31px;
+}
+.nw-card__foot {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 8px;
+}
+
+/* the close pill is 46 px high; its touch target is at least 80 px (the shared .ui-pill gives 76 to 78) */
+.nw-card__foot > .ui-pill::after {
+  top: -19px;
+  bottom: -19px;
+}
+
+/* a card that is being opened is above its neighbours while it grows */
+.nw-card.is-open {
+  z-index: 1;
+}

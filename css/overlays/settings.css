@@ -1,0 +1,61 @@
+/*
+ * Settings window (Figma 1:34109, Korean MAIN 1:4266): 1159 x 664. Measured on the Korean render: the first checkbox sits at y 235 (box top), the rows
+ * are 64 px apart, the "언어" label's ink starts at y 454 and the select's top edge is at y 545 (80 px high; 87 px in the English ICONS frame).
+ * Below the select is a PROPOSAL block with the display settings the store knows (the window grows downwards).
+ * Notifications off hides the toasts (the "Show Notifications" option; see js/overlays/settings-prefs.js).
+ */
+.ov-win--settings {
+  --ov-head-h: 165px;
+  --ov-min-h: 664px;
+}
+.ov-settings__checks {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.ov-settings__lang {
+  margin-top: 36px;
+}
+
+/* ---- PROPOSAL: display settings, reset ---- */
+.ov-settings__more {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  margin-top: 56px;
+  padding-top: 38px;
+  border-top: 1px solid #ffffff59;
+}
+.ov-settings__heading {
+  font-size: calc(40px * var(--text-scale, 1));
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffffd9;
+}
+.ov-settings__reduced {
+  margin-top: -6px;
+}
+.ov-settings__resetrow {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: 6px;
+}
+.ov-settings__reset.ui-pill {
+  width: auto;
+  min-width: 159px;
+  height: 64px;
+  padding: 3px 34px;
+  font-size: calc(36px * var(--text-scale, 1));
+}
+.ov-settings__hint {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: calc(30px * var(--text-scale, 1));
+  line-height: 1.25;
+  color: #ffffffcc;
+}
+
+#stage[data-notify="off"] .ui-toast-host {
+  display: none;
+}

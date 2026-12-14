@@ -1,0 +1,130 @@
+/* Voice area 5/8: the journey timeline (Figma 1:5165, 1435 x 626). Offsets are panel pixels; the panel is 626 px high. */
+.vo-journey {
+  height: 626px;
+  overflow: hidden;
+}
+.vo-journey__head {
+  position: absolute;
+  left: 40px;
+  top: 41px;
+  right: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+.vo-journey__title {
+  font-size: var(--fs-45);
+  font-weight: 700;
+  line-height: 60px;
+  white-space: nowrap;
+}
+.vo-journey__icon {
+  font-size: var(--fs-50);
+}
+/* the "Demo" pill: not in Figma (PROPOSAL); the numbers of this screen come from a simulated network */
+.vo-demo {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--c-line-mid);
+  border-radius: 22px;
+  background-color: #ffffff1f;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* the bar: 1363 x 95, radius 50, labels Bold 40 spread over the width (padding 0 50) */
+.vo-bar {
+  position: absolute;
+  left: 35px;
+  top: 137px;
+  width: 1363px;
+  height: 95px;
+  margin: 0;
+  padding: 0 50px;
+  list-style: none;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #ffffff99;
+  border-radius: 50px;
+  background-image: linear-gradient(90deg, #ffffff33, #ffffff33),
+    var(--vo-bar-fill, linear-gradient(90deg, var(--vo-walk) 9.4147%, var(--vo-wait) 34.056%, var(--vo-ride) 64.35%, var(--vo-walk) 92.587%));
+  font-size: var(--fs-40);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.vo-bar__seg {
+  flex: none;
+}
+.vo-bar__icon {
+  font-weight: 400;
+}
+
+/* the four times: time Bold 50, caption Regular 40, centred blocks spread over the whole inner width */
+.vo-times {
+  position: absolute;
+  left: 34px;
+  top: 270px;
+  width: 1365px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+}
+.vo-times__mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.vo-times__time {
+  font-size: var(--fs-50);
+  font-weight: 700;
+  line-height: 55px;
+  font-variant-numeric: tabular-nums;
+}
+.vo-times__caption {
+  font-size: var(--fs-40);
+  font-weight: 400;
+  line-height: 48px;
+  white-space: nowrap;
+}
+
+.vo-journey__rule {
+  position: absolute;
+  left: 39px;
+  top: 422px;
+  width: 1355px;
+  height: 1px;
+  background-color: #ffffff80;
+}
+.vo-journey__total {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 459px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 23px;
+  text-align: center;
+}
+.vo-journey__value {
+  font-size: var(--fs-45);
+  font-weight: 700;
+  line-height: 54px;
+}
+.vo-journey__label {
+  font-size: var(--fs-40);
+  font-weight: 400;
+  line-height: 48px;
+}

@@ -1,0 +1,24 @@
+/*
+ * Text size (Settings: 100 % / 115 % / 130 %). The store key textScale is written by core/stage.js as #stage[data-text-scale] and the custom property --text-scale
+ * (1, 1.15 or 1.3) on #stage, but nothing in the tokens used it. Every font-size token (--fs-*) is redefined here as its design size times --text-scale,
+ * so everything that sets its size from a token follows the setting at once (the tabs, the header, the windows' own px sizes are multiplied in their css).
+ * Text that has a fixed px size in an area's own css does not scale. One line per token of css/tokens.css (tests/unit/overlay-settings.test.mjs checks that none is missing).
+ * REQUEST for the core owner (docs/REQUESTS.md): move this into css/tokens.css, then delete this file.
+ */
+#stage {
+  --fs-20: calc(20px * var(--text-scale, 1));
+  --fs-24: calc(24px * var(--text-scale, 1));
+  --fs-30: calc(30px * var(--text-scale, 1));
+  --fs-31: calc(31px * var(--text-scale, 1));
+  --fs-32: calc(32px * var(--text-scale, 1));
+  --fs-35: calc(35px * var(--text-scale, 1));
+  --fs-36: calc(36px * var(--text-scale, 1));
+  --fs-37: calc(37px * var(--text-scale, 1));
+  --fs-40: calc(40px * var(--text-scale, 1));
+  --fs-45: calc(45px * var(--text-scale, 1));
+  --fs-50: calc(50px * var(--text-scale, 1));
+  --fs-52: calc(52px * var(--text-scale, 1));
+  --fs-55: calc(55px * var(--text-scale, 1));
+  --fs-64: calc(64px * var(--text-scale, 1));
+  --fs-70: calc(70px * var(--text-scale, 1));
+}

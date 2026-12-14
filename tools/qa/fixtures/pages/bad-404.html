@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>QA fixture: missing files</title></head>
+<body>
+<img src="does-not-exist.png" width="40" height="40" alt="missing picture">
+<button data-qa="fetch-missing" style="min-height:44px;min-width:44px">Fetch a missing file</button>
+<div data-qa="result"></div>
+<script>
+  document.querySelector('[data-qa=fetch-missing]').addEventListener('click', async () => {
+    try { const r = await fetch('does-not-exist.json'); document.querySelector('[data-qa=result]').textContent = 'status ' + r.status; }
+    catch (e) { document.querySelector('[data-qa=result]').textContent = 'fetch failed'; }
+  });
+</script>
+</body></html>
