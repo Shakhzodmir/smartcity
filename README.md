@@ -7,6 +7,12 @@ It is a design prototype, not a production system.
 - UI Kit: https://shakhzodmir.github.io/smartcity/ui-kit.html
 - Figma design: https://www.figma.com/design/peiZQa6PwfqnA52K5l0ojY/SMART-CITY
 
+<p align="center">
+  <img src="docs/screens/transit.jpg" width="31%" alt="Transit tab: bus routes and metro lines" />
+  <img src="docs/screens/weather.jpg" width="31%" alt="Weather tab: current weather and forecast" />
+  <img src="docs/screens/culture.jpg" width="31%" alt="Culture tab: places, tips and food nearby" />
+</p>
+
 ## What is inside
 
 - Four tabs: transit, weather, news, culture.
